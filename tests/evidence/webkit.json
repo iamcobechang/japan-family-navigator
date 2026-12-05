@@ -1,0 +1,72 @@
+{
+  "engine": "webkit",
+  "version": "26.5",
+  "checks": [
+    {
+      "test": "offline pack installed",
+      "result": 1
+    },
+    {
+      "test": "walk every canonical scene, day membership, steps and original-source panel",
+      "result": 32
+    },
+    {
+      "test": "arrival branches, complete and back",
+      "result": true
+    },
+    {
+      "test": "camera file and local-only image preview",
+      "result": true
+    },
+    {
+      "test": "independent accommodation persistence",
+      "result": true
+    },
+    {
+      "test": "viewport layout without horizontal overflow",
+      "result": [
+        "375×667",
+        "390×844",
+        "393×852",
+        "430×932",
+        "844×390",
+        "1280×800"
+      ]
+    },
+    {
+      "test": "keyboard pan on touch-emulated WebKit",
+      "result": true
+    },
+    {
+      "test": "map pan, zoom, fit, grouped marker tap and satellite imagery",
+      "result": true
+    },
+    {
+      "test": "WebKit 3D capability or readable 2D fallback",
+      "result": "3d"
+    },
+    {
+      "test": "local scene photos decoded",
+      "result": 15
+    },
+    {
+      "test": "fresh offline navigation and RED customs instructions",
+      "result": true
+    },
+    {
+      "test": "offline Japanese audio files read",
+      "result": 36
+    },
+    {
+      "test": "offline real photo and local street image",
+      "result": true
+    },
+    {
+      "test": "uncaught application errors",
+      "result": 0
+    }
+  ],
+  "limitations": [
+    "No usable Linux WebKit audio output. The playback click timed out in a separate run. Physical iPhone playback remains unverified."
+  ]
+}

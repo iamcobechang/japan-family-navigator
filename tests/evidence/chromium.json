@@ -50,8 +50,16 @@
       "result": 15
     },
     {
-      "test": "offline fresh tab, RED customs instructions and recorded Japanese playback",
+      "test": "fresh offline navigation and RED customs instructions",
+      "result": true
+    },
+    {
+      "test": "offline Japanese audio files read",
       "result": 36
+    },
+    {
+      "test": "recorded Japanese voice played",
+      "result": true
     },
     {
       "test": "offline real photo and local street image",
