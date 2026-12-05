@@ -1,0 +1,65 @@
+{
+  "engine": "chromium",
+  "version": "143.0.7499.0",
+  "checks": [
+    {
+      "test": "offline pack installed",
+      "result": 1
+    },
+    {
+      "test": "walk every canonical scene, day membership, steps and original-source panel",
+      "result": 32
+    },
+    {
+      "test": "arrival branches, complete and back",
+      "result": true
+    },
+    {
+      "test": "camera file and local-only image preview",
+      "result": true
+    },
+    {
+      "test": "independent accommodation persistence",
+      "result": true
+    },
+    {
+      "test": "viewport layout without horizontal overflow",
+      "result": [
+        "375×667",
+        "390×844",
+        "393×852",
+        "430×932",
+        "844×390",
+        "1280×800"
+      ]
+    },
+    {
+      "test": "iPhone-size touch drag",
+      "result": true
+    },
+    {
+      "test": "map pan, zoom, fit, grouped marker tap and satellite imagery",
+      "result": true
+    },
+    {
+      "test": "real WebGL elevation render and return to 2D",
+      "result": true
+    },
+    {
+      "test": "local scene photos decoded",
+      "result": 15
+    },
+    {
+      "test": "offline fresh tab, RED customs instructions and recorded Japanese playback",
+      "result": 36
+    },
+    {
+      "test": "offline real photo and local street image",
+      "result": true
+    },
+    {
+      "test": "uncaught application errors",
+      "result": 0
+    }
+  ]
+}

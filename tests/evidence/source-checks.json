@@ -1,0 +1,514 @@
+[
+  {
+    "url": "https://www.narita-airport.jp/en/access/train/railway-route-2/",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.narita-airport.jp/en/access/train/railway-route-2/",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.narita-airport.jp/en/airportguide/inter-arr/",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.narita-airport.jp/en/airportguide/inter-arr/",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/traffic/narita23_station.php",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/traffic/narita23_station.php",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/skyliner/purchase.php",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/skyliner/purchase.php",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/findus/skyliner.php",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/findus/skyliner.php",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.keisei.co.jp/keisei/tetudou/stationmap/pdf/us/101.pdf",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.keisei.co.jp/keisei/tetudou/stationmap/pdf/us/101.pdf",
+    "mime": "application/pdf"
+  },
+  {
+    "url": "https://map.reins.co.jp/gyukaku/detail/358079529",
+    "kind": "page",
+    "status": 200,
+    "final": "https://map.reins.co.jp/gyukaku/detail/358079529",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.gyukaku.ne.jp/menu/gyukaku-course.php",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.gyukaku.ne.jp/menu/gyukaku-course.php",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.jreast.co.jp/en/e/stations/e204.html",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.jreast.co.jp/en/e/stations/e204.html",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.jreast.co.jp/e/downloads/pdf/mv_operation_e.pdf",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.jreast.co.jp/e/downloads/pdf/mv_operation_e.pdf",
+    "mime": "application/pdf"
+  },
+  {
+    "url": "https://www.jreast.co.jp/multi/ticket/guide.html",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.jreast.co.jp/multi/ticket/guide.html",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.jreast.co.jp/en/multi/ticket/eticket.html",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.jreast.co.jp/en/multi/ticket/eticket.html",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.jreast.co.jp/train/shinkan/e7.html",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.jreast.co.jp/train/shinkan/e7.html",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.jreast.co.jp/e/stations/e285.html",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.jreast.co.jp/e/stations/e285.html",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://angel-g.co.jp/access/",
+    "kind": "page",
+    "status": 200,
+    "final": "https://angel-g.co.jp/access/",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://angel-g.co.jp/access/pdf/map_shuttle.pdf",
+    "kind": "page",
+    "status": 200,
+    "final": "https://angel-g.co.jp/access/pdf/map_shuttle.pdf",
+    "mime": "application/pdf"
+  },
+  {
+    "url": "https://angel-g.co.jp/facilities/",
+    "kind": "page",
+    "status": 200,
+    "final": "https://angel-g.co.jp/facilities/",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://angel-g.co.jp/snowinformation/rentalshop/",
+    "kind": "page",
+    "status": 200,
+    "final": "https://angel-g.co.jp/snowinformation/rentalshop/",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://angel-g.co.jp/event/winter/",
+    "kind": "page",
+    "status": 200,
+    "final": "https://angel-g.co.jp/event/winter/",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://angel-g.co.jp/dining/",
+    "kind": "page",
+    "status": 200,
+    "final": "https://angel-g.co.jp/dining/",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://angel-g.co.jp/onsen/",
+    "kind": "page",
+    "status": 200,
+    "final": "https://angel-g.co.jp/onsen/",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://jenic.jp/cocolo/floor/?floor_id=24&sc_name=yuzawa",
+    "kind": "page",
+    "status": 200,
+    "final": "https://jenic.jp/cocolo/floor/?floor_id=24&sc_name=yuzawa",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://shop.ponshukan.com/view/page/yuzawa",
+    "kind": "page",
+    "status": 200,
+    "final": "https://shop.ponshukan.com/view/page/yuzawa",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.tokyometro.jp/station/ueno/index.html",
+    "kind": "page",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://www.tokyometro.jp/lang_tcn/station/asakusa/index.html",
+    "kind": "page",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://www.senso-ji.jp/guide/",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.senso-ji.jp/guide/",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.ameyoko.net/",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.ameyoko.net/",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.narita-airport.jp/zh-tc/service/exchange/taxrefund/",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.narita-airport.jp/zh-tc/service/exchange/taxrefund/",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.customs.go.jp/kaigairyoko/taxrefund.htm",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.customs.go.jp/kaigairyoko/taxrefund.htm",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.customs.go.jp/kaigairyoko/taxrefund/refund_hantai.pdf",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.customs.go.jp/kaigairyoko/taxrefund/refund_hantai.pdf",
+    "mime": "application/pdf"
+  },
+  {
+    "url": "https://www.narita-airport.jp/en/flight/airline-search/cal/",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.narita-airport.jp/en/flight/airline-search/cal/",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.narita-airport.jp/zh-tc/airportguide/inter-dep/",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.narita-airport.jp/zh-tc/airportguide/inter-dep/",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://livejapan.com/ja/in-tokyo/in-pref-chiba/in-narita/article-a0006097/",
+    "kind": "page",
+    "status": 200,
+    "final": "https://livejapan.com/ja/in-tokyo/in-pref-chiba/in-narita/article-a0006097/",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://tabelog.com/tokyo/A1311/A131101/13038751/dtlrvwlst/B521571819/",
+    "kind": "page",
+    "status": 200,
+    "final": "https://tabelog.com/tokyo/A1311/A131101/13038751/dtlrvwlst/B521571819/",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.angel-g.co.jp/tc/rentalshop.html",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.angel-g.co.jp/tc/rentalshop.html",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://www.narita-airport.jp/en/map/",
+    "kind": "page",
+    "status": 200,
+    "final": "https://www.narita-airport.jp/en/map/",
+    "mime": "text/html"
+  },
+  {
+    "url": "https://narita.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/zxPMuVzAQNyVyezNXuh4o5/width=3840",
+    "kind": "original",
+    "status": 200,
+    "final": "https://dist2.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/zxPMuVzAQNyVyezNXuh4o5/width=3840",
+    "mime": "image/jpeg",
+    "dimensions": [
+      300,
+      227
+    ]
+  },
+  {
+    "url": "https://narita.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/2TScaEGjL3Ux7ytSWwH2J6/width=3840",
+    "kind": "original",
+    "status": 200,
+    "final": "https://dist2.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/2TScaEGjL3Ux7ytSWwH2J6/width=3840",
+    "mime": "image/jpeg",
+    "dimensions": [
+      300,
+      225
+    ]
+  },
+  {
+    "url": "https://narita.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/Lw4FeDQWVBZoVLiKCp7iXD/width=3840",
+    "kind": "original",
+    "status": 200,
+    "final": "https://dist4.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/Lw4FeDQWVBZoVLiKCp7iXD/width=3840",
+    "mime": "image/jpeg",
+    "dimensions": [
+      300,
+      227
+    ]
+  },
+  {
+    "url": "https://narita.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/uenCrRWqRxWiboRDKP4BYF/width=3840",
+    "kind": "original",
+    "status": 200,
+    "final": "https://dist4.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/uenCrRWqRxWiboRDKP4BYF/width=3840",
+    "mime": "image/jpeg",
+    "dimensions": [
+      300,
+      225
+    ]
+  },
+  {
+    "url": "https://narita.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/qeQMh5yecL235yiHnqDM5i/width=3840",
+    "kind": "original",
+    "status": 200,
+    "final": "https://dist4.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/qeQMh5yecL235yiHnqDM5i/width=3840",
+    "mime": "image/jpeg",
+    "dimensions": [
+      300,
+      225
+    ]
+  },
+  {
+    "url": "https://narita.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/ozsmSj2u2YMwtwdmcyr9am/width=3840",
+    "kind": "original",
+    "status": 200,
+    "final": "https://dist3.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/ozsmSj2u2YMwtwdmcyr9am/width=3840",
+    "mime": "image/jpeg",
+    "dimensions": [
+      300,
+      235
+    ]
+  },
+  {
+    "url": "https://narita.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/fSyAVxPa7wULFpmJ2ZTJyA/width=3840",
+    "kind": "original",
+    "status": 200,
+    "final": "https://dist3.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/fSyAVxPa7wULFpmJ2ZTJyA/width=3840",
+    "mime": "image/jpeg",
+    "dimensions": [
+      300,
+      225
+    ]
+  },
+  {
+    "url": "https://angel-g.co.jp/access/img/ph_route_shuttle01.jpg",
+    "kind": "original",
+    "status": 200,
+    "final": "https://angel-g.co.jp/access/img/ph_route_shuttle01.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [
+      640,
+      480
+    ]
+  },
+  {
+    "url": "https://angel-g.co.jp/access/img/ph_route_shuttle02.jpg",
+    "kind": "original",
+    "status": 200,
+    "final": "https://angel-g.co.jp/access/img/ph_route_shuttle02.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [
+      640,
+      480
+    ]
+  },
+  {
+    "url": "https://angel-g.co.jp/access/img/ph_route_shuttle03.jpg",
+    "kind": "original",
+    "status": 200,
+    "final": "https://angel-g.co.jp/access/img/ph_route_shuttle03.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [
+      640,
+      480
+    ]
+  },
+  {
+    "url": "https://angel-g.co.jp/access/img/ph_route_shuttle04.jpg",
+    "kind": "original",
+    "status": 200,
+    "final": "https://angel-g.co.jp/access/img/ph_route_shuttle04.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [
+      640,
+      480
+    ]
+  },
+  {
+    "url": "https://angel-g.co.jp/access/img/ph_route_shuttle05.jpg",
+    "kind": "original",
+    "status": 200,
+    "final": "https://angel-g.co.jp/access/img/ph_route_shuttle05.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [
+      640,
+      480
+    ]
+  },
+  {
+    "url": "https://angel-g.co.jp/access/img/ph_route_shuttle06.jpg",
+    "kind": "original",
+    "status": 200,
+    "final": "https://angel-g.co.jp/access/img/ph_route_shuttle06.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [
+      640,
+      480
+    ]
+  },
+  {
+    "url": "https://angel-g.co.jp/facilities/img/ph_locker.jpg",
+    "kind": "original",
+    "status": 200,
+    "final": "https://angel-g.co.jp/facilities/img/ph_locker.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [
+      640,
+      480
+    ]
+  },
+  {
+    "url": "https://angel-g.co.jp/snowinformation/rentalshop/img/img01.jpg",
+    "kind": "original",
+    "status": 200,
+    "final": "https://angel-g.co.jp/snowinformation/rentalshop/img/img01.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [
+      600,
+      450
+    ]
+  },
+  {
+    "url": "https://angel-g.co.jp/snowinformation/rentalshop/img/img02.jpg",
+    "kind": "original",
+    "status": 200,
+    "final": "https://angel-g.co.jp/snowinformation/rentalshop/img/img02.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [
+      800,
+      533
+    ]
+  },
+  {
+    "url": "https://angel-g.co.jp/snowinformation/rentalshop/img/img05.jpg",
+    "kind": "original",
+    "status": 200,
+    "final": "https://angel-g.co.jp/snowinformation/rentalshop/img/img05.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [
+      800,
+      533
+    ]
+  },
+  {
+    "url": "https://angel-g.co.jp/snowinformation/rentalshop/img/img06.jpg",
+    "kind": "original",
+    "status": 200,
+    "final": "https://angel-g.co.jp/snowinformation/rentalshop/img/img06.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [
+      800,
+      533
+    ]
+  },
+  {
+    "url": "https://angel-g.co.jp/snowinformation/rentalshop/img/img07.jpg",
+    "kind": "original",
+    "status": 200,
+    "final": "https://angel-g.co.jp/snowinformation/rentalshop/img/img07.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [
+      800,
+      533
+    ]
+  },
+  {
+    "url": "https://angel-g.co.jp/event/winter/img/ph_yukiyuki05.jpg",
+    "kind": "original",
+    "status": 200,
+    "final": "https://angel-g.co.jp/event/winter/img/ph_yukiyuki05.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [
+      640,
+      480
+    ]
+  },
+  {
+    "url": "https://angel-g.co.jp/event/winter/img/ph_yukiyuki08.jpg",
+    "kind": "original",
+    "status": 200,
+    "final": "https://angel-g.co.jp/event/winter/img/ph_yukiyuki08.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [
+      640,
+      480
+    ]
+  },
+  {
+    "url": "https://angel-g.co.jp/dining/img/ph_naebasan.jpg",
+    "kind": "original",
+    "status": 200,
+    "final": "https://angel-g.co.jp/dining/img/ph_naebasan.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [
+      640,
+      480
+    ]
+  },
+  {
+    "url": "https://angel-g.co.jp/onsen/img/ph_honkan_onsen.jpg",
+    "kind": "original",
+    "status": 200,
+    "final": "https://angel-g.co.jp/onsen/img/ph_honkan_onsen.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [
+      640,
+      480
+    ]
+  },
+  {
+    "url": "https://angel-g.co.jp/onsen/img/ph_annex_onsen.jpg",
+    "kind": "original",
+    "status": 200,
+    "final": "https://angel-g.co.jp/onsen/img/ph_annex_onsen.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [
+      640,
+      480
+    ]
+  }
+]

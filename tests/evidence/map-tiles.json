@@ -1,0 +1,22 @@
+[
+  {
+    "name": "成田街圖",
+    "url": "https://cyberjapandata.gsi.go.jp/xyz/pale/14/14581/6446.png",
+    "status": 200,
+    "dimensions": [
+      256,
+      256
+    ],
+    "format": "PNG"
+  },
+  {
+    "name": "越後湯澤航空照片",
+    "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/14/14509/6380.jpg",
+    "status": 200,
+    "dimensions": [
+      256,
+      256
+    ],
+    "format": "JPEG"
+  }
+]
