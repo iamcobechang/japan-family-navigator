@@ -1,4 +1,4 @@
-self.TRIP_RELEASE="e4a95dfb93782ec5";
+self.TRIP_RELEASE="963fb7a599c4f6b2";
 self.TRIP_ASSETS=[
   "app/icons.js",
   "app/main.js",

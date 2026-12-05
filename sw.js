@@ -8,7 +8,9 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  try{
   for(let i=0;i<self.TRIP_ASSETS.length;i+=8){
    await Promise.all(self.TRIP_ASSETS.slice(i,i+8).map(async path=>{
-    const req=new Request(new URL(path,self.registration.scope),{cache:'reload'}),res=await fetch(req)
+    const req=new Request(new URL(path,self.registration.scope),{cache:'reload'})
+    // Static hosts can canonicalize index.html to the directory URL.
+    const res=await fetch(path==='index.html'?new Request(self.registration.scope,{cache:'reload'}):req)
     if(!res.ok||res.redirected)throw Error('offline asset '+path)
     await cache.put(req,res)
    }))
