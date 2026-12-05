@@ -7,7 +7,44 @@
     "look": "選 International Arrival Lobby，分別比對 A、B 大廳到 B1 的箭頭。回程選 International Departure Lobby。",
     "mode": "source",
     "checked": "2026-12-05",
-    "rights": "原站閱覽。未取得此素材的重製授權。"
+    "rights": "原站閱覽。未取得此素材的重製授權。",
+    "originals": [
+      {
+        "title": "A 大廳往 B1",
+        "url": "https://narita.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/zxPMuVzAQNyVyezNXuh4o5/width=3840",
+        "context": "1F・由 A 區沿箭頭下樓"
+      },
+      {
+        "title": "B 大廳往 B1",
+        "url": "https://narita.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/2TScaEGjL3Ux7ytSWwH2J6/width=3840",
+        "context": "1F・由 B 區沿箭頭下樓"
+      },
+      {
+        "title": "B1 鐵路指標",
+        "url": "https://narita.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/Lw4FeDQWVBZoVLiKCp7iXD/width=3840",
+        "context": "B1・朝鐵路走"
+      },
+      {
+        "title": "鐵路售票與閘口",
+        "url": "https://narita.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/uenCrRWqRxWiboRDKP4BYF/width=3840",
+        "context": "B1・區分 JR 和京成"
+      },
+      {
+        "title": "回程前往 T2",
+        "url": "https://narita.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/qeQMh5yecL235yiHnqDM5i/width=3840",
+        "context": "B1・由車站往出發大廳"
+      },
+      {
+        "title": "扶梯及出發方向",
+        "url": "https://narita.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/ozsmSj2u2YMwtwdmcyr9am/width=3840",
+        "context": "由車站前往 3F"
+      },
+      {
+        "title": "T2 出發大廳",
+        "url": "https://narita.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/fSyAVxPa7wULFpmJ2ZTJyA/width=3840",
+        "context": "出發 3F，櫃台依當日"
+      }
+    ]
   },
   "entry": {
     "label": "國際線入境流程",
@@ -147,7 +184,39 @@
     "look": "依序比對出閘左轉、西口圓環、街道、ながたや酒店與左手磚造案內所。",
     "mode": "source",
     "checked": "2026-12-05",
-    "rights": "原站閱覽。未取得此素材的重製授權。"
+    "rights": "原站閱覽。未取得此素材的重製授權。",
+    "originals": [
+      {
+        "title": "西口出口",
+        "url": "https://angel-g.co.jp/access/img/ph_route_shuttle01.jpg",
+        "context": "出閘往左"
+      },
+      {
+        "title": "西口圓環",
+        "url": "https://angel-g.co.jp/access/img/ph_route_shuttle02.jpg",
+        "context": "沿圓環左側，到轉角左轉"
+      },
+      {
+        "title": "沿街前進",
+        "url": "https://angel-g.co.jp/access/img/ph_route_shuttle03.jpg",
+        "context": "地面街道，沿官方圖示方向"
+      },
+      {
+        "title": "ながたや酒店",
+        "url": "https://angel-g.co.jp/access/img/ph_route_shuttle04.jpg",
+        "context": "店鋪招牌是接近案內所的辨識點"
+      },
+      {
+        "title": "棕色磚造案內所",
+        "url": "https://angel-g.co.jp/access/img/ph_route_shuttle05.jpg",
+        "context": "行進方向左側"
+      },
+      {
+        "title": "抵達後室內候車",
+        "url": "https://angel-g.co.jp/access/img/ph_route_shuttle06.jpg",
+        "context": "等工作人員通知搭乘"
+      }
+    ]
   },
   "busmap": {
     "label": "西口案內所步行地圖",
@@ -177,7 +246,14 @@
     "look": "依入住說明核對寄物設施、更衣或客房動線。",
     "mode": "source",
     "checked": "2026-12-05",
-    "rights": "原站閱覽。未取得此素材的重製授權。"
+    "rights": "原站閱覽。未取得此素材的重製授權。",
+    "originals": [
+      {
+        "title": "館內寄物櫃",
+        "url": "https://angel-g.co.jp/facilities/img/ph_locker.jpg",
+        "context": "寄物設備，非櫃台全景"
+      }
+    ]
   },
   "rental": {
     "label": "租借入口、裝備、價目",
@@ -187,7 +263,34 @@
     "look": "滑到提携レンタルショップ。比較店面、住宿者適用價格、付款與歸還時間。",
     "mode": "source",
     "checked": "2026-12-05",
-    "rights": "原站閱覽。未取得此素材的重製授權。"
+    "rights": "原站閱覽。未取得此素材的重製授權。",
+    "originals": [
+      {
+        "title": "租借店入口",
+        "url": "https://angel-g.co.jp/snowinformation/rentalshop/img/img01.jpg",
+        "context": "飯店前合作店"
+      },
+      {
+        "title": "雪衣款式",
+        "url": "https://angel-g.co.jp/snowinformation/rentalshop/img/img02.jpg",
+        "context": "店內雪衣"
+      },
+      {
+        "title": "玩雪長靴",
+        "url": "https://angel-g.co.jp/snowinformation/rentalshop/img/img05.jpg",
+        "context": "裝備對照"
+      },
+      {
+        "title": "兒童用品",
+        "url": "https://angel-g.co.jp/snowinformation/rentalshop/img/img06.jpg",
+        "context": "尺寸以現場試穿為準"
+      },
+      {
+        "title": "雪盆、雪具",
+        "url": "https://angel-g.co.jp/snowinformation/rentalshop/img/img07.jpg",
+        "context": "店內器材"
+      }
+    ]
   },
   "snow": {
     "label": "ゆきゆきランド 當季場地",
@@ -197,7 +300,19 @@
     "look": "找兒童雪區及當季開放條件，當日依積雪調整。",
     "mode": "source",
     "checked": "2026-12-05",
-    "rights": "原站閱覽。未取得此素材的重製授權。"
+    "rights": "原站閱覽。未取得此素材的重製授權。",
+    "originals": [
+      {
+        "title": "雪遊び廣場",
+        "url": "https://angel-g.co.jp/event/winter/img/ph_yukiyuki05.jpg",
+        "context": "飯店前雪區，積雪依當日"
+      },
+      {
+        "title": "雪區另一視角",
+        "url": "https://angel-g.co.jp/event/winter/img/ph_yukiyuki08.jpg",
+        "context": "以現場開放範圍為準"
+      }
+    ]
   },
   "buffet": {
     "label": "飯店自助餐廳",
@@ -207,7 +322,14 @@
     "look": "選「越後の旬を味わうバイキング」，入場場次以入住安排為準。",
     "mode": "source",
     "checked": "2026-12-05",
-    "rights": "原站閱覽。未取得此素材的重製授權。"
+    "rights": "原站閱覽。未取得此素材的重製授權。",
+    "originals": [
+      {
+        "title": "苗場山自助餐廳",
+        "url": "https://angel-g.co.jp/dining/img/ph_naebasan.jpg",
+        "context": "入住時確認會場、場次"
+      }
+    ]
   },
   "bath": {
     "label": "本館與別館浴場",
@@ -217,7 +339,19 @@
     "look": "比對本館、別館浴場名稱，開放時間以當天館內公告為準。",
     "mode": "source",
     "checked": "2026-12-05",
-    "rights": "原站閱覽。未取得此素材的重製授權。"
+    "rights": "原站閱覽。未取得此素材的重製授權。",
+    "originals": [
+      {
+        "title": "本館・蛍の湯",
+        "url": "https://angel-g.co.jp/onsen/img/ph_honkan_onsen.jpg",
+        "context": "本館大浴場"
+      },
+      {
+        "title": "別館・秋桜の湯",
+        "url": "https://angel-g.co.jp/onsen/img/ph_annex_onsen.jpg",
+        "context": "別館大浴場"
+      }
+    ]
   },
   "cocolo": {
     "label": "CoCoLo 店鋪配置",
@@ -328,5 +462,45 @@
     "mode": "source",
     "checked": "2026-12-05",
     "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "tax-walk": {
+    "label": "T2 退稅機台・六張路線實拍",
+    "publisher": "LIVE JAPAN",
+    "kind": "現場圖文",
+    "url": "https://livejapan.com/ja/in-tokyo/in-pref-chiba/in-narita/article-a0006097/",
+    "look": "從 3F 櫃台 H 一帶走到海關 KIOSK，再看退款機所在位置。文章發布時間與各張快門時間分開。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽，未取得重製授權。"
+  },
+  "gyu-travel": {
+    "label": "上野店旅客餐點與店內照片",
+    "publisher": "食べログ・wt31",
+    "kind": "現場圖文",
+    "url": "https://tabelog.com/tokyo/A1311/A131101/13038751/dtlrvwlst/B521571819/",
+    "look": "旅客用餐記錄。價格、點餐裝置與供餐條件要在店內核對。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽，未取得重製授權。"
+  },
+  "hotel-tc": {
+    "label": "租雪具位置與店內服務・繁中",
+    "publisher": "Angel Grandia",
+    "kind": "現場圖文",
+    "url": "https://www.angel-g.co.jp/tc/rentalshop.html",
+    "look": "出入口緊鄰大廳。當季價目及時間見日文合作店頁。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽，未取得重製授權。"
+  },
+  "airport-map": {
+    "label": "成田機場官方樓層地圖",
+    "publisher": "成田國際機場",
+    "kind": "現場圖文",
+    "url": "https://www.narita-airport.jp/en/map/",
+    "look": "選 T2，切換 B1、到達 1F 或出發 3F，依航空公司與現場門號定位。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽，未取得重製授權。"
   }
 }

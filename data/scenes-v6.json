@@ -19,7 +19,8 @@
     "zh": "往鐵路車站的電梯在哪裡？",
     "refs": [
       "arr",
-      "entry"
+      "entry",
+      "airport-map"
     ],
     "photos": [
       "arrive-a",
@@ -46,7 +47,8 @@
     "zh": "京成 Skyliner 的閘口往哪裡？",
     "refs": [
       "arr",
-      "ksmap"
+      "ksmap",
+      "airport-map"
     ],
     "photos": [
       "keisei-gate"
@@ -148,7 +150,8 @@
     "zh": "四人要吃放題。請告訴我兩個小學生的費用與最後加點時間。",
     "refs": [
       "gyu",
-      "menu"
+      "menu",
+      "gyu-travel"
     ],
     "photos": []
   },
@@ -349,7 +352,8 @@
     "zh": "請告訴我租借店及更衣室的位置。",
     "refs": [
       "lobby",
-      "rental"
+      "rental",
+      "hotel-tc"
     ],
     "photos": []
   },
@@ -372,7 +376,8 @@
     "jp": "スキーはしません。雪遊び用のウェアと長靴を借りたいです。",
     "zh": "我們不滑雪，想租玩雪服與長靴。",
     "refs": [
-      "rental"
+      "rental",
+      "hotel-tc"
     ],
     "photos": []
   },
@@ -395,7 +400,8 @@
     "jp": "一日分の合計と返却時間を確認したいです。",
     "zh": "想確認租一天的總價與歸還時間。",
     "refs": [
-      "rental"
+      "rental",
+      "hotel-tc"
     ],
     "photos": []
   },
@@ -674,7 +680,9 @@
     "refs": [
       "arr",
       "flight",
-      "tax"
+      "tax",
+      "tax-walk",
+      "airport-map"
     ],
     "photos": []
   },
@@ -699,7 +707,9 @@
     "refs": [
       "tax",
       "taxleaf",
-      "customs"
+      "customs",
+      "tax-walk",
+      "airport-map"
     ],
     "photos": []
   },
@@ -724,7 +734,8 @@
     "refs": [
       "customs",
       "taxleaf",
-      "tax"
+      "tax",
+      "tax-walk"
     ],
     "photos": []
   },
@@ -748,7 +759,8 @@
     "zh": "可以幫我確認這張收據的退款方式嗎？",
     "refs": [
       "tax",
-      "depart"
+      "depart",
+      "tax-walk"
     ],
     "photos": []
   },
@@ -772,7 +784,8 @@
     "zh": "CI105 班機在哪個櫃台報到？",
     "refs": [
       "flight",
-      "depart"
+      "depart",
+      "airport-map"
     ],
     "photos": []
   },
@@ -796,7 +809,8 @@
     "zh": "CI105 的登機門有更改嗎？",
     "refs": [
       "depart",
-      "flight"
+      "flight",
+      "airport-map"
     ],
     "photos": []
   }

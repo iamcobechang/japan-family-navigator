@@ -22,6 +22,7 @@ export class TripMap {
   this.map=L.map(this.host,{zoomControl:false,attributionControl:false,zoomSnap:.25,maxZoom:19,minZoom:5,preferCanvas:true}).setView([35.75,140.05],10)
   this.base=L.layerGroup().addTo(this.map);this.routes=L.layerGroup().addTo(this.map);this.markers=L.layerGroup().addTo(this.map)
   this.map.on('zoomend moveend',()=>this.updateAtlas())
+  this.map.on('zoomend',()=>this.paintPins())
   this.terrainMarkers=[];this.kind='street';this.generation=0;this.day=0;this.hotels={};this.points=[];this.lines=[]
   this.root.dataset.renderer='2d'
   this.resize=new ResizeObserver(()=>{this.map.invalidateSize({pan:false});this.gl?.resize()});this.resize.observe(this.root)
@@ -63,15 +64,39 @@ export class TripMap {
    const coords=l.points.map(latlng);L.polyline(coords,{color:'#fffdf4',weight:l.kind==='rail'?7:5,opacity:.84,interactive:false}).addTo(this.routes)
    L.polyline(coords,{color:color(l.kind),weight:l.kind==='rail'?4:3,dashArray:l.kind==='rail'?null:'4 7',interactive:false}).addTo(this.routes)
   }
-  for(const p of this.points){const marker=L.marker(latlng(p.coord),{icon:L.divIcon({html:this.markup(p),className:'geo-marker',iconSize:[32,34],iconAnchor:[16,32]}),title:p.name,alt:p.name,zIndexOffset:p.id===active?1300:0}).on('click',()=>this.onSelect(p.id)).addTo(this.markers);marker.getElement().setAttribute('aria-label','地標 '+p.name)}
   const selected=this.points.find(p=>p.id===active)
   if(focus==='place'&&selected)this.map.setView(latlng(selected.coord),this.kind==='satellite'?15:14.5,{animate:false})
   else if(focus==='day'&&this.points.length){
    const pts=this.points.map(p=>latlng(p.coord))
    if(pts.length===1)this.map.setView(pts[0],14,{animate:false})
-   else this.map.fitBounds(pts,{paddingTopLeft:[32,64],paddingBottomRight:[52,38],maxZoom:15,animate:false})
+   else this.map.fitBounds(pts,{paddingTopLeft:[32,64],paddingBottomRight:[82,43],maxZoom:15,animate:false})
   }
+  this.paintPins()
   if(this.gl){this.renderGLRoute();if(focus!=='keep')this.copyCameraToGL()}
+ }
+ grouped(project){
+  const clusters=[]
+  for(const p of this.points){
+   const xy=project(p.coord)
+   const overlap=clusters.find(c=>Math.abs(c.xy.x-xy.x)<55&&Math.abs(c.xy.y-xy.y)<35)
+   if(overlap)overlap.members.push(p)
+   else clusters.push({xy,members:[p]})
+  }
+  return clusters.map(({members})=>{
+   if(members.length===1)return members[0]
+   const anchor=members.find(m=>m.id===this.active)||members[0]
+   const area=members.some(m=>m.area==='UENO')?'上野周邊':anchor.name
+   return {...anchor,name:area+' · '+members.length,ids:members.map(m=>m.id)}
+  })
+ }
+ paintPins(){
+  if(!this.points||!this.markers)return
+  this.markers.clearLayers()
+  for(const p of this.grouped(coord=>this.map.latLngToContainerPoint(latlng(coord)))){
+   const pin=L.marker(latlng(p.coord),{icon:L.divIcon({html:this.markup(p),className:'geo-marker',iconSize:[32,34],iconAnchor:[16,32]}),title:p.name,alt:p.name,zIndexOffset:p.id===this.active?1300:0})
+   pin.on('click',()=>this.onSelect(p.ids||p.id)).addTo(this.markers)
+   pin.getElement().setAttribute('aria-label','地標 '+p.name)
+  }
  }
  markup(p){return '<span class="marker-body '+(p.id===this.active?'selected':'')+'">'+icon(p.icon,17)+'</span><span class="marker-label">'+escape(p.name)+'</span>'}
  fit(all=false){this.setScene(this.day,this.active,this.hotels,'day',all)}
@@ -108,8 +133,8 @@ export class TripMap {
   if(!this.gl)return
   this.gl.getSource('journey')?.setData(this.features())
   this.terrainMarkers.forEach(m=>m.remove());this.terrainMarkers=[]
-  for(const p of this.points){
-   const el=document.createElement('button');el.className='geo-marker gl-marker';el.innerHTML=this.markup(p);el.setAttribute('aria-label','地標 '+p.name);el.onclick=()=>this.onSelect(p.id)
+  for(const p of this.grouped(coord=>this.gl.project(coord))){
+   const el=document.createElement('button');el.className='geo-marker gl-marker';el.innerHTML=this.markup(p);el.setAttribute('aria-label','地標 '+p.name);el.onclick=()=>this.onSelect(p.ids||p.id)
    this.terrainMarkers.push(new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(p.coord).addTo(this.gl))
   }
   if(this.location){const el=document.createElement('span');el.className='position-dot';el.title='目前位置';this.terrainMarkers.push(new maplibregl.Marker({element:el}).setLngLat(this.location).addTo(this.gl))}
@@ -126,7 +151,7 @@ export class TripMap {
    const c=this.map.getCenter(),container=document.getElementById('map-relief');container.hidden=false
    const gl=new maplibregl.Map({container,style:this.style(),center:[c.lng,c.lat],zoom:this.map.getZoom()-1,pitch:58,bearing:-14,attributionControl:false,canvasContextAttributes:{antialias:false},maxPitch:70,minZoom:5,maxZoom:18,renderWorldCopies:false})
    this.gl=gl;this.host.style.visibility='hidden';this.root.dataset.renderer='3d'
-   gl.on('style.load',()=>this.renderGLRoute())
+   gl.on('style.load',()=>this.renderGLRoute());gl.on('moveend',()=>this.renderGLRoute())
    gl.on('load',()=>{this.root.dataset.terrain='ready'})
    gl.getCanvas().addEventListener('webglcontextlost',()=>{this.flat();this.notify('3D 顯示中斷，已回到平面地圖。')},{once:true})
    this.notify('已開啟實際高程地形。雙指旋轉，或用地圖按鈕縮放。')
