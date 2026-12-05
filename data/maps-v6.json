@@ -1,0 +1,47 @@
+{
+  "region": {
+    "file": "assets/maps/region.webp",
+    "bbox": [
+      137.9,
+      35.18,
+      141.13,
+      37.38
+    ]
+  },
+  "tokyo": {
+    "file": "assets/maps/tokyo.webp",
+    "bbox": [
+      139.75,
+      35.695,
+      139.814,
+      35.731
+    ]
+  },
+  "narita": {
+    "file": "assets/maps/narita.webp",
+    "bbox": [
+      140.369,
+      35.757,
+      140.404,
+      35.791
+    ]
+  },
+  "yuzawa": {
+    "file": "assets/maps/yuzawa.webp",
+    "bbox": [
+      138.791,
+      36.924,
+      138.821,
+      36.949
+    ]
+  },
+  "nakazato": {
+    "file": "assets/maps/nakazato.webp",
+    "bbox": [
+      138.833,
+      36.895,
+      138.858,
+      36.919
+    ]
+  }
+}

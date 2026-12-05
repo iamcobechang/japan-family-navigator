@@ -1,0 +1,53 @@
+// Coordinates are [longitude, latitude]. Indoor scenes share their building anchor.
+export const places = {
+  nrt: {name:'成田機場 T2', coord:[140.3872,35.7731], icon:'plane', detail:'第 2 航廈', area:'NARITA'},
+  keisei:{name:'京成上野', coord:[139.77385,35.71115], icon:'train', detail:'京成電鐵', area:'UENO'},
+  gyu:{name:'牛角上野店', coord:[139.7751904,35.7106765], icon:'meal', detail:'晚餐候選 · 小埜ビル 2F', area:'UENO'},
+  ueno:{name:'JR 上野', coord:[139.7778,35.7141], icon:'train', detail:'上越新幹線', area:'UENO'},
+  train:{name:'上越新幹線車內', icon:'train', detail:'移動中・依票面座位', area:'JŌETSU'},
+  yuzawa:{name:'越後湯澤站', coord:[138.8092,36.9359], icon:'train', detail:'JR・CoCoLo', area:'ECHIGO-YUZAWA'},
+  shuttle:{name:'西口接駁案內所', coord:[138.8091,36.9350], icon:'bus', detail:'西口街區概位・入口以官方五張照片為準', area:'ECHIGO-YUZAWA'},
+  hotel:{name:'天使飯店', coord:[138.84833,36.90530], icon:'mountain', detail:'Angel Grandia 越後中里・館區定位', area:'NAKAZATO'},
+  metro:{name:'銀座線上野站', coord:[139.7758,35.7116], icon:'train', detail:'G16・往淺草', area:'UENO'},
+  asakusa:{name:'銀座線淺草站', coord:[139.7979,35.7108], icon:'train', detail:'G19', area:'ASAKUSA'},
+  temple:{name:'淺草雷門', coord:[139.79666,35.71070], icon:'gate', detail:'仲見世・淺草寺', area:'ASAKUSA'},
+  ame:{name:'阿美橫町', coord:[139.77438,35.7100], icon:'bag', detail:'上野商店街區', area:'UENO'}
+}
+const extra=(id,day,place,name,floor,steps,jp,zh,recovery,refs=[])=>({id,day,place,name,floor,steps,jp,zh,recovery,refs,photos:[],sign:name,action:steps[0]})
+export const stays=['stay16','stay19']
+export const extras=[
+  ...stays.map((place,i)=>extra(place,i?'1/19':'1/16',place,i?'東京最後一晚入住':'東京第一晚入住','依當晚實際訂房地址',
+    ['在「工具 → 東京住宿」輸入當晚的飯店名稱和地址。','從訂房確認信核對入住日、人數及入口，再開啟步行導航。','在櫃台出示護照與預約資料，確認隔天退房時間。'],
+    '予約しています。チェックインをお願いします。','我們有預約，想辦理入住。','飯店同名或地址不完整時，先比對訂房信中的區名、門牌與電話。')),
+  extra('angel-in','1/17','hotel','接駁抵達與入住','Angel Grandia・本館櫃台',
+    ['下接駁車時清點四人的行李，進入本館找フロント。','出示訂房資料，核對 1/17 入住、1/19 退房，兩晚早晚餐。','確認用餐場次、房卡、玩雪租借優惠與回程接駁。'],
+    '二泊、朝夕食付きで予約しています。','我們預訂兩晚，包含早餐和晚餐。','若提早抵達，先向櫃台確認寄物、更衣與可先使用的設施。',['lobby','buffet','bus']),
+  extra('angel-out','1/19','hotel','退房與回程接駁','飯店大廳 → 越後湯澤站',
+    ['先看飯店發車欄「ホテル発」，與預訂的新幹線留下轉乘時間。','清點行李、交還房卡並結清額外費用。','在飯店指定處等候返回越後湯澤的巴士，下車後步行回西口。'],
+    '越後湯沢駅行きの次のバスは何時ですか。','下一班到越後湯澤站的車是幾點？','若接駁與指定席接不上，請櫃台確認替代班次或交通。',['bus','shuttle'])
+]
+export const days=[
+ {date:'1/16',weekday:'六',title:'成田 → 上野',sub:'CI100 抵達・Skyliner 進東京',photo:'arrive-b',stages:[1,2,3,4,5,'stay16',6],stops:['nrt','keisei','stay16','gyu'],legs:[['skyliner',true],['walk','keisei','stay16'],['walk','stay16','gyu']],lead:'CI100 09:30 桃園起飛，預定 13:30 抵達成田。抵達時間為日本時間。'},
+ {date:'1/17',weekday:'日',title:'上野 → 越後湯澤',sub:'上越新幹線・西口接駁',photo:'west-exit',stages:[7,8,9,10,11,12,13,'angel-in'],stops:['stay16','ueno','yuzawa','shuttle','hotel'],legs:[['walk','stay16','ueno'],['joetsu',false],['walk','yuzawa','shuttle'],['bus','shuttle','hotel']],lead:'從東京第一晚住宿出發。帶孩子與行李走上野站電梯，抵達湯澤後到西口案內所候車。'},
+ {date:'1/18',weekday:'一',title:'越後中里玩雪日',sub:'天使飯店・雪具・ゆきゆきランド',photo:null,stages:[14,15,16,17,18,19],stops:['hotel'],legs:[],lead:'今天在天使飯店館區活動。園區、租借與用餐的確切入口，請由各場景進入官方圖文。'},
+ {date:'1/19',weekday:'二',title:'湯澤 → 東京下町',sub:'CoCoLo・淺草・阿美橫町',photo:'kaminarimon',stages:['angel-out',20,21,22,23,24,25,'stay19'],stops:['hotel','shuttle','yuzawa','ueno','metro','asakusa','temple','ame','stay19'],legs:[['bus','hotel','shuttle'],['walk','shuttle','yuzawa'],['joetsu',true],['walk','ueno','metro'],['ginza',false],['walk','asakusa','temple'],['walk','metro','ame'],['walk','ame','stay19']],lead:'早上退房搭接駁回站，回東京後由上野搭銀座線往返淺草，最後到第二間東京住宿。'},
+ {date:'1/20',weekday:'三',title:'上野 → 成田',sub:'Skyliner・海關確認・CI105',photo:'keisei-ueno',stages:[26,27,28,29,30,31,32],stops:['stay19','keisei','nrt'],legs:[['walk','stay19','keisei'],['skyliner',false]],lead:'CI105 預定 17:45 成田起飛，20:55 抵達桃園。若有免稅商品，交運行李前先完成海關確認。'}
+]
+export function resolvePlace(id,hotels={}){
+  if(!stays.includes(id)) return places[id]
+  const saved=hotels[id]||{}
+  return {name:saved.name||'東京住宿待設定',coord:saved.coord||null,icon:'bed',detail:saved.address||'尚未填入訂房地址',area:'TOKYO',query:saved.address||saved.name||''}
+}
+export function linesFor(day,tracks,hotels){
+  return day.legs.flatMap(([key,a,b])=>{
+    if(tracks[key])return [{kind:'rail',points:a?[...tracks[key]].reverse():tracks[key]}]
+    const start=resolvePlace(a,hotels)?.coord,end=resolvePlace(b,hotels)?.coord
+    return start&&end?[{kind:key,points:[start,end]}]:[]
+  })
+}
+export function validStay(name,address,lat,lon){
+  const has=lat.trim()!==''||lon.trim()!==''
+  if(has&&(!lat.trim()||!lon.trim()||!Number.isFinite(+lat)||!Number.isFinite(+lon)||+lat<20||+lat>46||+lon<122||+lon>154))throw Error('請填入完整的日本經緯度，或將兩欄留白。')
+  if(has&&!name.trim()&&!address.trim())throw Error('請至少填寫飯店名稱或地址。')
+  return {name:name.trim(),address:address.trim(),coord:has?[+lon,+lat]:null}
+}

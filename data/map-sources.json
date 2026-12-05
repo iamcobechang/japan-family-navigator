@@ -1,0 +1,7 @@
+[
+ {"name":"離線街道與區域圖","source":"OpenFreeMap / OpenMapTiles / © OpenStreetMap contributors","url":"https://openfreemap.org/quick_start/","license":"https://www.openstreetmap.org/copyright","note":"使用 OpenFreeMap 2026-11-22 快照的 OSM 路網、水系與地形覆蓋，重新繪製關東至越後區域圖，以及成田、上野／淺草、湯澤站及飯店區放大圖。"},
+ {"name":"鐵路線形","source":"國土交通省・國土數值情報 鐵道資料（2024）","url":"https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html","note":"擷取並簡化京成、東北／上越新幹線、銀座線線形。同站停靠與時刻以當日車票為準。虛線僅連接步行或接駁兩端。"},
+ {"name":"連網街道、衛星與空照","source":"地理院タイル・國土地理院","url":"https://maps.gsi.go.jp/development/ichiran.html","note":"pale、lndst、seamlessphoto 即時底圖。Landsat 8（GSI, TSIC, GEO Grid/AIST；courtesy of the U.S. Geological Survey）、海底地形 GEBCO、GRUS 画像（© Axelspace）。依比例尺切換；攝影年份依圖幅。"},
+ {"name":"離線區域衛星影像","source":"NASA Blue Marble・Reto Stöckli / NASA Earth Observatory","url":"https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/topography-bathymetry-maps/","note":"NASA GIBS BlueMarble_ShadedRelief_Bathymetry 歷史合成影像，供區域辨識。連網可疊加較細的日本國土地理院影像。"},
+ {"name":"3D 地形","source":"Mapzen / Tilezen・美國地質調查局及各原始測繪機關","url":"https://github.com/tilezen/joerd/blob/master/docs/attribution.md","note":"Terrarium 高程圖磚，行程範圍內收錄第 7–9 級。地形垂直放大 1.25 倍。室內樓層另依車站與業者資料。"}
+]

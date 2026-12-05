@@ -1,0 +1,26 @@
+const strokes={
+ compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/>',
+ route:'<circle cx="5" cy="17" r="2"/><circle cx="19" cy="7" r="2"/><path d="M7 17h6a3 3 0 0 0 0-6h-2a2 2 0 0 1 0-4h6"/>',
+ photo:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="1.3"/><path d="m5 17 5-5 3 3 3-4 4 5"/>',
+ tools:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12h18m-11 0v2h4v-2"/>',
+ layers:'<path d="m3 9 9-5 9 5-9 5zM4 13l8 4 8-4m-16 4 8 4 8-4"/>',
+ locate:'<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>',
+ fit:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
+ pin:'<path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/>',
+ plane:'<path d="m3 13 7 1 1 6 2-1 1-6 6-6a1.9 1.9 0 0 0-3-2l-5 5-8-1-1 2 5 2"/>',
+ train:'<rect x="5" y="3" width="14" height="15" rx="3"/><path d="M6 10h12m-10 8-3 3m11-3 3 3M8 14h1m6 0h1M10 6h4"/>',
+ bus:'<rect x="4" y="4" width="16" height="15" rx="3"/><path d="M5 11h14M8 15h1m6 0h1M7 19v2m10-2v2"/>',
+ meal:'<path d="M5 3v7m3-7v7m3-7v7c0 4-6 4-6 0m3 3v8m10 0V3c-3 1-4 7-3 10h3"/>',
+ mountain:'<path d="m2 19 7-12 4 6 3-9 6 15H2Zm5-8 2 2 2-2"/>',
+ gate:'<path d="M2 5c7 2 13 2 20 0M3 10h18M7 7l-1 14m11-14 1 14M12 7v3"/>',
+ bag:'<path d="M5 8h14l1 13H4L5 8Zm4 1V6a3 3 0 0 1 6 0v3"/>',
+ bed:'<path d="M3 19V6m0 10h18v3m-18-7h4V9H3m5 3V8h9c2 0 4 2 4 4v4"/>',
+ sound:'<path d="M3 10h4l5-4v12l-5-4H3zm12-1a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>',
+ camera:'<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3"/>',
+ check:'<path d="m4 12 5 5L20 6"/>', plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
+ up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',next:'<path d="m9 5 7 7-7 7"/>',
+ close:'<path d="m5 5 14 14M19 5 5 19"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/>',
+ offline:'<path d="M4 17h14a4 4 0 0 0 1-8 6 6 0 0 0-11-2 5 5 0 0 0-4 10Z"/><path d="m9 13 2 2 4-5"/>',
+ link:'<path d="M13 5h6v6m-1-5-8 8m-1-8H5v13h13v-4"/>', flag:'<path d="M5 21V3m0 1c5-3 10 3 14 0v9c-5 3-9-3-14 0"/>'
+}
+export function icon(name,size=22){return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(strokes[name]||strokes.pin)+'</svg>'}
