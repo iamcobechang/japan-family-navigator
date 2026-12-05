@@ -1,0 +1,332 @@
+{
+  "arr": {
+    "label": "T2 到站與出發的照片路線",
+    "publisher": "成田國際機場",
+    "kind": "逐步實拍",
+    "url": "https://www.narita-airport.jp/en/access/train/railway-route-2/",
+    "look": "選 International Arrival Lobby，分別比對 A、B 大廳到 B1 的箭頭。回程選 International Departure Lobby。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "entry": {
+    "label": "國際線入境流程",
+    "publisher": "成田國際機場",
+    "kind": "流程圖",
+    "url": "https://www.narita-airport.jp/en/airportguide/inter-arr/",
+    "look": "依入境、行李提領、海關的次序核對。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "ksmap": {
+    "label": "空港第2ビル站內圖",
+    "publisher": "京成電鐵",
+    "kind": "樓層圖",
+    "url": "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/traffic/narita23_station.php",
+    "look": "在站內圖找售票區、往上野月台及電梯，辨別京成本線與成田 Sky Access。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "ksbuy": {
+    "label": "Skyliner 專用售票機與窗口",
+    "publisher": "京成電鐵",
+    "kind": "設備實拍",
+    "url": "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/skyliner/purchase.php",
+    "look": "往下找 Skyliner Ticket Machine、Skyliner Ticket Counter，比對機種。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "ksinfo": {
+    "label": "京成服務中心與兌票處",
+    "publisher": "京成電鐵",
+    "kind": "櫃台實拍及位置圖",
+    "url": "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/findus/skyliner.php",
+    "look": "選 Narita Airport Terminal 2・3 Station 或 Keisei Ueno Station，核對可兌換票種。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "ksueno": {
+    "label": "京成上野出口與月台",
+    "publisher": "京成電鐵",
+    "kind": "樓層圖 PDF",
+    "url": "https://www.keisei.co.jp/keisei/tetudou/stationmap/pdf/us/101.pdf",
+    "look": "分別找 B2 月台、B1 閘口與地面正面口。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "gyu": {
+    "label": "牛角上野店・地址與菜單",
+    "publisher": "牛角",
+    "kind": "分店頁",
+    "url": "https://map.reins.co.jp/gyukaku/detail/358079529",
+    "look": "核對上野 6-13-5 小埜ビル 2F 與當日供應。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "menu": {
+    "label": "放題品項與兒童規則",
+    "publisher": "牛角",
+    "kind": "圖像菜單",
+    "url": "https://www.gyukaku.ne.jp/menu/gyukaku-course.php",
+    "look": "選套餐後查小學生價格、肉品及飲料條件。分店現場菜單優先。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "jr": {
+    "label": "JR 上野站全樓層",
+    "publisher": "JR 東日本",
+    "kind": "樓層圖",
+    "url": "https://www.jreast.co.jp/en/e/stations/e204.html",
+    "look": "1F 看入口與轉乘閘口；B4–B1 看電梯及新幹線月台。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "machine": {
+    "label": "指定席售票機與剪票口操作",
+    "publisher": "JR 東日本",
+    "kind": "示範畫面 PDF",
+    "url": "https://www.jreast.co.jp/e/downloads/pdf/mv_operation_e.pdf",
+    "look": "比對語言、領票與入閘操作。官方舊版畫面與現場新機排列可能不同。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "jrticket": {
+    "label": "基本車票與特急券",
+    "publisher": "JR 東日本",
+    "kind": "購票指南",
+    "url": "https://www.jreast.co.jp/multi/ticket/guide.html",
+    "look": "查看普通乘車券、指定席特急券與紙票購買說明。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "eticket": {
+    "label": "新幹線電子票的 IC 綁定",
+    "publisher": "JR 東日本",
+    "kind": "操作指南",
+    "url": "https://www.jreast.co.jp/en/multi/ticket/eticket.html",
+    "look": "查看電子票如何對應個別旅客的交通卡。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "e7": {
+    "label": "上越新幹線 E7 車內",
+    "publisher": "JR 東日本",
+    "kind": "車廂實景",
+    "url": "https://www.jreast.co.jp/train/shinkan/e7.html",
+    "look": "找普通車座席與車輛編成，依當天車次找指定車廂。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "yjr": {
+    "label": "越後湯澤站西口與新幹線",
+    "publisher": "JR 東日本",
+    "kind": "樓層圖",
+    "url": "https://www.jreast.co.jp/e/stations/e285.html",
+    "look": "2F–3F 找剪票口及新幹線月台；1F 找西口。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "shuttle": {
+    "label": "西口到候車室的五張照片",
+    "publisher": "Angel Grandia",
+    "kind": "逐步實拍",
+    "url": "https://angel-g.co.jp/access/#route_shuttle",
+    "look": "依序比對出閘左轉、西口圓環、街道、ながたや酒店與左手磚造案內所。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "busmap": {
+    "label": "西口案內所步行地圖",
+    "publisher": "Angel Grandia",
+    "kind": "路線圖 PDF",
+    "url": "https://angel-g.co.jp/access/pdf/map_shuttle.pdf",
+    "look": "從車站西口沿圓環左側走到案內所。實際上下車位置依飯店人員指示。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "bus": {
+    "label": "飯店往返班次",
+    "publisher": "Angel Grandia",
+    "kind": "時刻表",
+    "url": "https://angel-g.co.jp/access/#schedule",
+    "look": "按入住日期與乘車方向讀「案内所発」或「ホテル発」。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "lobby": {
+    "label": "飯店設施與寄物",
+    "publisher": "Angel Grandia",
+    "kind": "館內照片",
+    "url": "https://angel-g.co.jp/facilities/",
+    "look": "依入住說明核對寄物設施、更衣或客房動線。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "rental": {
+    "label": "租借入口、裝備、價目",
+    "publisher": "Angel Grandia",
+    "kind": "店面實景與表格",
+    "url": "https://angel-g.co.jp/snowinformation/rentalshop/",
+    "look": "滑到提携レンタルショップ。比較店面、住宿者適用價格、付款與歸還時間。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "snow": {
+    "label": "ゆきゆきランド 當季場地",
+    "publisher": "Angel Grandia",
+    "kind": "園區實景",
+    "url": "https://angel-g.co.jp/event/winter/#yukiyuki_land",
+    "look": "找兒童雪區及當季開放條件，當日依積雪調整。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "buffet": {
+    "label": "飯店自助餐廳",
+    "publisher": "Angel Grandia",
+    "kind": "餐廳實景",
+    "url": "https://angel-g.co.jp/dining/",
+    "look": "選「越後の旬を味わうバイキング」，入場場次以入住安排為準。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "bath": {
+    "label": "本館與別館浴場",
+    "publisher": "Angel Grandia",
+    "kind": "設施實景",
+    "url": "https://angel-g.co.jp/onsen/",
+    "look": "比對本館、別館浴場名稱，開放時間以當天館內公告為準。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "cocolo": {
+    "label": "CoCoLo 店鋪配置",
+    "publisher": "JR 東日本新潟シティクリエイト",
+    "kind": "樓面圖",
+    "url": "https://jenic.jp/cocolo/floor/?floor_id=24&sc_name=yuzawa",
+    "look": "查ぽんしゅ館與商店位置，回程依新幹線改札標誌。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "pon": {
+    "label": "ぽんしゅ館越後湯澤驛店",
+    "publisher": "ぽんしゅ館",
+    "kind": "店內實景與配置",
+    "url": "https://shop.ponshukan.com/view/page/yuzawa",
+    "look": "區別食品賣場與唎酒區，兒童同行可先逛米果與伴手禮。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "metro": {
+    "label": "銀座線上野站 G16",
+    "publisher": "東京 Metro",
+    "kind": "出口與樓層圖",
+    "url": "https://www.tokyometro.jp/station/ueno/index.html",
+    "look": "在構內圖找銀座線往淺草方向與電梯位置。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "asakusa": {
+    "label": "淺草站 G19 與出口",
+    "publisher": "東京 Metro",
+    "kind": "樓層圖",
+    "url": "https://www.tokyometro.jp/lang_tcn/station/asakusa/index.html",
+    "look": "依出口標誌往雷門；需要電梯時用站內無障礙圖。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "temple": {
+    "label": "淺草寺境內與雷門",
+    "publisher": "淺草寺",
+    "kind": "境內圖與實景",
+    "url": "https://www.senso-ji.jp/guide/",
+    "look": "從雷門穿過仲見世前往寶藏門、本堂。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "ame": {
+    "label": "阿美橫丁商店街",
+    "publisher": "アメ横商店街連合会",
+    "kind": "商店街地圖",
+    "url": "https://www.ameyoko.net/",
+    "look": "由上野側走入商店街，回程辨別御徒町側與上野側。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "tax": {
+    "label": "成田 T2 海關確認與退款點",
+    "publisher": "成田國際機場",
+    "kind": "機場配置與機台說明",
+    "url": "https://www.narita-airport.jp/zh-tc/service/exchange/taxrefund/",
+    "look": "選 T2，分別查看安檢前海關確認與適用退款業者。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "customs": {
+    "label": "免稅查驗結果與期限",
+    "publisher": "日本海關",
+    "kind": "官方操作指南",
+    "url": "https://www.customs.go.jp/kaigairyoko/taxrefund.htm",
+    "look": "確認綠色、紅色結果，以及 90 日內攜貨出境的條件。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "taxleaf": {
+    "label": "繁中退稅操作圖解",
+    "publisher": "日本海關",
+    "kind": "官方圖解 PDF",
+    "url": "https://www.customs.go.jp/kaigairyoko/taxrefund/refund_hantai.pdf",
+    "look": "查看含稅購物、海關機台及查驗分支；圖解不能定位特定機器。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "flight": {
+    "label": "華航成田航廈資料",
+    "publisher": "成田國際機場",
+    "kind": "航空公司櫃台資訊",
+    "url": "https://www.narita-airport.jp/en/flight/airline-search/cal/",
+    "look": "找 T2／3F，實際櫃台與登機門看當日 CI105 航班看板。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  },
+  "depart": {
+    "label": "成田國際線出發順序",
+    "publisher": "成田國際機場",
+    "kind": "出境流程",
+    "url": "https://www.narita-airport.jp/zh-tc/airportguide/inter-dep/",
+    "look": "依序核對海關確認、航空公司託運、安檢、證照查驗與登機。",
+    "mode": "source",
+    "checked": "2026-12-05",
+    "rights": "原站閱覽。未取得此素材的重製授權。"
+  }
+}

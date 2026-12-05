@@ -6,8 +6,25 @@
     "sign": "Arrival Lobby A/B",
     "action": "確認實際出口，依鐵路標誌下B1",
     "source": "https://www.narita-airport.jp/en/access/train/railway-route-2/",
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "photoStatus": "LICENSED_REFERENCE",
+    "recovery": "若降落航廈不同，先找該航廈的鐵路指標及服務台。",
+    "place": "nrt",
+    "floor": "T2 到達 1F → B1",
+    "steps": [
+      "CI100 下機跟「到着・Arrivals」走，準備四人的護照及入境資料。",
+      "在看板找 CI100，領齊行李後通過海關。",
+      "出到公共大廳才選 A 或 B 路線，依 Railway 標誌搭電梯或手扶梯到 B1。"
+    ],
+    "jp": "鉄道の駅へ行くエレベーターはどこですか。",
+    "zh": "往鐵路車站的電梯在哪裡？",
+    "refs": [
+      "arr",
+      "entry"
+    ],
+    "photos": [
+      "arrive-a",
+      "arrive-b"
+    ]
   },
   {
     "id": 2,
@@ -15,9 +32,25 @@
     "name": "地下鐵路區",
     "sign": "京成・JR",
     "action": "搭Skyliner選京成",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.narita-airport.jp/en/access/train/railway-route-2/",
+    "photoStatus": "LICENSED_REFERENCE",
+    "recovery": "走到 JR 或 N’EX 櫃台時，出示「京成上野」請人指往京成。",
+    "place": "nrt",
+    "floor": "T2 地下 B1",
+    "steps": [
+      "下樓後直行，先辨認京成與 JR 兩家鐵路的標誌。",
+      "這趟往京成上野，請走 Keisei／京成。",
+      "推行李時可跟電梯標示；四人在閘門前集合後再進站。"
+    ],
+    "jp": "京成スカイライナーの改札はどちらですか。",
+    "zh": "京成 Skyliner 的閘口往哪裡？",
+    "refs": [
+      "arr",
+      "ksmap"
+    ],
+    "photos": [
+      "keisei-gate"
+    ]
   },
   {
     "id": 3,
@@ -25,9 +58,23 @@
     "name": "購票",
     "sign": "Skyliner・指定席",
     "action": "核對京成上野、兩大兩小",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/skyliner/purchase.php",
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "已有預約卻看到購買畫面，先取消，出示原訂單請櫃台處理。",
+    "place": "nrt",
+    "floor": "京成售票區 B1",
+    "steps": [
+      "要買當日票，選 Skyliner 專用機或櫃台；有電子兌換券先依憑證找可兌票的窗口。",
+      "選「京成上野」、乘車日期和班次，設定大人 2 人、小學生 2 人。",
+      "核對乘車券與指定席特急券是否都包含、座位及總額，再付款並收齊四人的票。"
+    ],
+    "jp": "京成上野まで、大人二人と小学生二人、席は近くでお願いします。",
+    "zh": "到京成上野，兩位大人、兩位小學生，座位想坐近一點。",
+    "refs": [
+      "ksbuy",
+      "ksinfo"
+    ],
+    "photos": []
   },
   {
     "id": 4,
@@ -35,9 +82,26 @@
     "name": "月台",
     "sign": "発車案内",
     "action": "核對車次、車廂與座位",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/traffic/narita23_station.php",
+    "photoStatus": "LICENSED_REFERENCE",
+    "recovery": "月台或班次對不上，留在月台向站員出示車票；錯過班次先改票。",
+    "place": "nrt",
+    "floor": "京成月台 B2",
+    "steps": [
+      "過閘後找成田スカイアクセス線、京成上野方向。",
+      "把電子看板的列車名、時間與手中指定席逐項比對，再依照車廂號排隊。",
+      "上車安置行李，保留乘車票至京成上野出站。"
+    ],
+    "jp": "このスカイライナーは京成上野行きですか。",
+    "zh": "這班 Skyliner 是開往京成上野嗎？",
+    "refs": [
+      "ksmap",
+      "ksbuy"
+    ],
+    "photos": [
+      "keisei-platform",
+      "skyliner-seats"
+    ]
   },
   {
     "id": 5,
@@ -45,9 +109,24 @@
     "name": "京成上野出站",
     "sign": "出口",
     "action": "依確認飯店地址選出口",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.keisei.co.jp/keisei/tetudou/stationmap/pdf/us/101.pdf",
+    "photoStatus": "LICENSED_REFERENCE",
+    "recovery": "住宿尚未設定時先停在閘外集合，從訂房確認信核對地址。",
+    "place": "keisei",
+    "floor": "京成上野 B2 → B1 → 地面",
+    "steps": [
+      "下車清點行李與孩子，跟「改札・出口」上樓。",
+      "正面口在上野公園側；要到住宿點，先開啟當晚已存地址。",
+      "需要無階梯路線可在 B1 閘外依電梯標誌出站。"
+    ],
+    "jp": "この住所まで、エレベーターで行ける出口はどこですか。",
+    "zh": "要到這個地址，哪個出口有電梯？",
+    "refs": [
+      "ksueno"
+    ],
+    "photos": [
+      "keisei-ueno"
+    ]
   },
   {
     "id": 6,
@@ -55,9 +134,23 @@
     "name": "牛角放題",
     "sign": "食べ放題",
     "action": "核對分店營業、兒童價與菜單",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://map.reins.co.jp/gyukaku/detail/358079529",
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "客滿或班機延誤，可向店員詢問等候時間，或改找原備案上野太昌園；未訂位。",
+    "place": "gyu",
+    "floor": "上野 6-13-5・小埜ビル 2F",
+    "steps": [
+      "候選為牛角上野店。先問四人座、等候時間與是否供應放題。",
+      "出示「大人2名・小学生2名」，逐項確認套餐、兒童價、飲料及最後加點時間。",
+      "用桌上菜單或店內指定裝置選數量，送出前看明細；結帳把已點餐點對一次。"
+    ],
+    "jp": "食べ放題を四人分お願いします。小学生二人の料金とラストオーダーを教えてください。",
+    "zh": "四人要吃放題。請告訴我兩個小學生的費用與最後加點時間。",
+    "refs": [
+      "gyu",
+      "menu"
+    ],
+    "photos": []
   },
   {
     "id": 7,
@@ -65,9 +158,24 @@
     "name": "JR上野入口",
     "sign": "新幹線",
     "action": "辨識JR入口",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.jreast.co.jp/en/e/stations/e204.html",
+    "photoStatus": "LICENSED_REFERENCE",
+    "recovery": "若看到京成上野或地下鐵，只在站外依 JR 上野指標轉往 JR。",
+    "place": "ueno",
+    "floor": "JR 上野・廣小路口 1F",
+    "steps": [
+      "早上先從已設定的第一晚住宿回 JR 上野。",
+      "認 JR 標誌，從廣小路口或可通行的入口進大廳。",
+      "找「新幹線／Shinkansen」及指定席券売機，先檢查是否已持票。"
+    ],
+    "jp": "上越新幹線に乗ります。新幹線改札はどこですか。",
+    "zh": "我要搭上越新幹線，閘口在哪裡？",
+    "refs": [
+      "jr"
+    ],
+    "photos": [
+      "jr-entrance"
+    ]
   },
   {
     "id": 8,
@@ -75,9 +183,25 @@
     "name": "指定席購票",
     "sign": "指定席券売機",
     "action": "核對日期、越後湯沢、兩大兩小",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.jreast.co.jp/en/e/stations/e204.html",
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "語言介面或電子票綁定不同，保留預約編號找綠色窗口。",
+    "place": "ueno",
+    "floor": "JR 上野・指定席售票區",
+    "steps": [
+      "需要新票時，選指定席、上野→越後湯沢、1月17日，再選確實停靠的班次。",
+      "輸入成人2、小學生2，選座後核對出發時間、乘車券與特急券及總額。",
+      "已有預約則走訂單指定的領票或 IC 路徑，避免買第二次。"
+    ],
+    "jp": "越後湯沢まで、四人分の指定席をお願いします。",
+    "zh": "請給我四張到越後湯澤的指定席。",
+    "refs": [
+      "jr",
+      "machine",
+      "jrticket",
+      "eticket"
+    ],
+    "photos": []
   },
   {
     "id": 9,
@@ -85,9 +209,26 @@
     "name": "新幹線閘口",
     "sign": "新幹線改札",
     "action": "依票種通過",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.jreast.co.jp/en/e/stations/e204.html",
+    "photoStatus": "LICENSED_REFERENCE",
+    "recovery": "閘口亮紅燈就退回站員側，請站員核對紙票或 IC 與預約。",
+    "place": "ueno",
+    "floor": "JR 上野・新幹線轉乘口",
+    "steps": [
+      "從大廳跟新幹線標誌走到轉乘閘口。",
+      "紙票按標示投入乘車券與新幹線特急券，通過後取回吐出的票；依個人票種同行。",
+      "電子票依預訂綁定的各人交通 IC 卡感應。"
+    ],
+    "jp": "この切符は何枚入れればいいですか。",
+    "zh": "這些票要一起投入幾張？",
+    "refs": [
+      "jr",
+      "machine",
+      "eticket"
+    ],
+    "photos": [
+      "jr-gate"
+    ]
   },
   {
     "id": 10,
@@ -96,8 +237,23 @@
     "sign": "19–22番線",
     "action": "依看板找月台及電梯",
     "source": "https://www.jreast.co.jp/en/e/stations/e204.html",
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "photoStatus": "LICENSED_REFERENCE",
+    "recovery": "相同方向可能有快慢車；出發時間或目的地不一致時先問站員。",
+    "place": "ueno",
+    "floor": "JR 上野・地下 4F",
+    "steps": [
+      "從閘內搭電梯向新幹線月台層下行。",
+      "19～22 號在 B4，依當天看板找自己的列車與月台。",
+      "先找車廂號標線，讓旅客下車後全家一起上車。"
+    ],
+    "jp": "この列車は何番線から出ますか。",
+    "zh": "這班列車從第幾月台開？",
+    "refs": [
+      "jr"
+    ],
+    "photos": [
+      "jr-platform"
+    ]
   },
   {
     "id": 11,
@@ -105,9 +261,22 @@
     "name": "車內",
     "sign": "車両・座席",
     "action": "核對座位與行李",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.jreast.co.jp/train/shinkan/e7.html",
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "坐錯車廂或發現未停靠，向車掌出示四張票確認下一步。",
+    "place": "train",
+    "floor": "上越新幹線・車內",
+    "steps": [
+      "依票面號車與座位號入座，保持走道暢通。",
+      "行李放座位上方或車內允許的位置，記住放置的車廂。",
+      "廣播或車廂顯示接近越後湯沢時，一位大人整理行李，一位帶孩子。"
+    ],
+    "jp": "この列車は越後湯沢に停まりますか。",
+    "zh": "這班車會停越後湯澤嗎？",
+    "refs": [
+      "e7"
+    ],
+    "photos": []
   },
   {
     "id": 12,
@@ -115,9 +284,25 @@
     "name": "越後湯澤出口",
     "sign": "西口",
     "action": "出站往西口",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.jreast.co.jp/e/stations/e285.html",
+    "photoStatus": "LICENSED_REFERENCE",
+    "recovery": "若走到東口，回站內照「西口」標示穿回，不在東口等飯店巴士。",
+    "place": "yuzawa",
+    "floor": "越後湯澤・月台 → 2F → 西口",
+    "steps": [
+      "下新幹線後依改札指標下到大廳。",
+      "出閘左轉找「西口」，搭電梯或樓梯到地面。",
+      "到圓環先打開下一步飯店官方照片。"
+    ],
+    "jp": "西口のロータリーへはどちらですか。",
+    "zh": "往西口圓環怎麼走？",
+    "refs": [
+      "yjr",
+      "shuttle"
+    ],
+    "photos": [
+      "west-exit"
+    ]
   },
   {
     "id": 13,
@@ -125,9 +310,24 @@
     "name": "接駁案內所",
     "sign": "案内所",
     "action": "依官方五步照片找棕色磚造建築，勿在圓環等車",
-    "source": "https://www.angel-g.co.jp/access/",
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://angel-g.co.jp/access/#route_shuttle",
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "飯店車不進西口圓環；錯過一班就在案內所確認下一班或向工作人員詢問。",
+    "place": "shuttle",
+    "floor": "西口地面 → 候車案內所",
+    "steps": [
+      "沿西口圓環左側走，在街角左轉。",
+      "沿街往東京方向約 100 公尺，看見「ながたや酒店」，找行進方向左側茶色磚造案內所。",
+      "進室內候車，確認案內所發的班次，上車前核對飯店名。車程約 15～20 分。"
+    ],
+    "jp": "エンゼルグランディアのシャトルバスはここで待てばいいですか。",
+    "zh": "天使飯店接駁車是在這裡等嗎？",
+    "refs": [
+      "shuttle",
+      "busmap",
+      "bus"
+    ],
+    "photos": []
   },
   {
     "id": 14,
@@ -135,9 +335,23 @@
     "name": "飯店大廳",
     "sign": "フロント",
     "action": "確認設施方向",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://angel-g.co.jp/facilities/",
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "碰到別館與本館名稱相似，拿房卡套或館內圖請櫃台圈出目的地。",
+    "place": "hotel",
+    "floor": "Angel Grandia・本館大廳",
+    "steps": [
+      "在櫃台確認房卡、用餐場次與雪具租借入口。",
+      "記住房間所在棟及電梯；更衣、寄物請依館內指示。",
+      "從大廳往戶外租借店前，先準備住宿卡與日圓現金。"
+    ],
+    "jp": "レンタルショップと更衣室の場所を教えてください。",
+    "zh": "請告訴我租借店及更衣室的位置。",
+    "refs": [
+      "lobby",
+      "rental"
+    ],
+    "photos": []
   },
   {
     "id": 15,
@@ -146,8 +360,21 @@
     "sign": "レンタル",
     "action": "確認獨立建築入口",
     "source": "https://angel-g.co.jp/snowinformation/rentalshop/",
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "店休或沒有尺寸，回飯店櫃台確認替代店與兒童可用區。",
+    "place": "hotel",
+    "floor": "飯店前・合作租借店",
+    "steps": [
+      "找飯店前合作租借店的獨立入口，對照官方店面照片。",
+      "說只玩雪，出示住宿者適用的卡並確認折扣。",
+      "按當季公告準備現金，問清最後歸還時間。"
+    ],
+    "jp": "スキーはしません。雪遊び用のウェアと長靴を借りたいです。",
+    "zh": "我們不滑雪，想租玩雪服與長靴。",
+    "refs": [
+      "rental"
+    ],
+    "photos": []
   },
   {
     "id": 16,
@@ -155,9 +382,22 @@
     "name": "試穿",
     "sign": "サイズ・料金",
     "action": "核對四人尺寸、費用及歸還時間",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://angel-g.co.jp/snowinformation/rentalshop/",
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "價格或租用內容不同時，指著現場價目核對套裝內容，再付款。",
+    "place": "hotel",
+    "floor": "租借店・試裝與歸還",
+    "steps": [
+      "四人逐一試穿雪衣與長靴，蹲下及行走時確認鬆緊。",
+      "住宿者價參考：雪衣 3,000 円、長靴 1,000 円、雪衣＋長靴 3,500 円、雪盆 800 円，均為一日。",
+      "留收據，確認 16:30 前歸還；手套與帽子需自備或購買。"
+    ],
+    "jp": "一日分の合計と返却時間を確認したいです。",
+    "zh": "想確認租一天的總價與歸還時間。",
+    "refs": [
+      "rental"
+    ],
+    "photos": []
   },
   {
     "id": 17,
@@ -165,9 +405,23 @@
     "name": "雪雪樂園",
     "sign": "ゆきゆきランド",
     "action": "確認開放及入場規則",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://angel-g.co.jp/event/winter/#yukiyuki_land",
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "積雪不足或臨時關閉，向櫃台詢問館內活動或可利用設施。",
+    "place": "hotel",
+    "floor": "飯店前・ゆきゆきランド",
+    "steps": [
+      "先查當日積雪、開園公告與票券是否含在住宿方案。",
+      "官方季節頁列 3 歲以上一日 900 円，四人都需票時合計 3,600 円。",
+      "進場找雪盆或玩雪分區，離場留時間還裝備。"
+    ],
+    "jp": "今日、ゆきゆきランドは利用できますか。",
+    "zh": "今天雪雪樂園可以入場嗎？",
+    "refs": [
+      "snow",
+      "rental"
+    ],
+    "photos": []
   },
   {
     "id": 18,
@@ -175,9 +429,23 @@
     "name": "自助餐",
     "sign": "バイキング",
     "action": "核對餐期與兒童餐",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://angel-g.co.jp/dining/",
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "選錯時段或會場時，拿餐券請服務人員引導。",
+    "place": "hotel",
+    "floor": "飯店・指定自助餐會場",
+    "steps": [
+      "先看入住時分配的餐廳與時段，按館內標示到候位處。",
+      "出示房號或餐券，確認四人席與兒童餐具。",
+      "若有食物過敏，請人員確認成分再取餐。"
+    ],
+    "jp": "四人です。食事券はこちらでよろしいですか。",
+    "zh": "我們四位，餐券是在這裡出示嗎？",
+    "refs": [
+      "buffet",
+      "lobby"
+    ],
+    "photos": []
   },
   {
     "id": 19,
@@ -185,9 +453,22 @@
     "name": "溫泉",
     "sign": "大浴場",
     "action": "確認男女湯及入浴規則",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://angel-g.co.jp/onsen/",
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "清潔時間或入口標示有異動時，回大廳核對可用浴場。",
+    "place": "hotel",
+    "floor": "飯店・本館或別館大浴場",
+    "steps": [
+      "先看館名、營業時段與男湯／女湯標誌。",
+      "在更衣區安放物品，入池前在洗身處清洗。",
+      "事前約好浴後集合地點，手機留在置物處。"
+    ],
+    "jp": "本館の大浴場は今利用できますか。",
+    "zh": "現在可以使用本館大浴場嗎？",
+    "refs": [
+      "bath"
+    ],
+    "photos": []
   },
   {
     "id": 20,
@@ -195,9 +476,26 @@
     "name": "CoCoLo",
     "sign": "CoCoLo湯沢",
     "action": "確認購物區",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://jenic.jp/cocolo/floor/?floor_id=24&sc_name=yuzawa",
+    "photoStatus": "LICENSED_REFERENCE",
+    "recovery": "時間不夠時直接回閘口候車，把購物留到東京。",
+    "place": "yuzawa",
+    "floor": "越後湯澤・站內 2F",
+    "steps": [
+      "從飯店退房後搭回程接駁，留意「ホテル発」。",
+      "回車站先看回東京的新幹線時間，再從閘外走進 CoCoLo 湯沢。",
+      "按樓面圖找伴手禮區，約好回到剪票口的時間。"
+    ],
+    "jp": "新幹線改札へ戻る道を教えてください。",
+    "zh": "請告訴我回新幹線閘口的路。",
+    "refs": [
+      "cocolo",
+      "yjr",
+      "bus"
+    ],
+    "photos": [
+      "cocolo"
+    ]
   },
   {
     "id": 21,
@@ -205,9 +503,26 @@
     "name": "伴手禮",
     "sign": "ぽんしゅ館",
     "action": "核對商品及退稅資格",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://shop.ponshukan.com/view/page/yuzawa",
+    "photoStatus": "LICENSED_REFERENCE",
+    "recovery": "店家未提供免稅服務時依含稅價結帳，勿預先計入退款。",
+    "place": "yuzawa",
+    "floor": "CoCoLo・ぽんしゅ館",
+    "steps": [
+      "認「ぽんしゅ館」店名；先逛米製食品、零食與伴手禮。",
+      "若打算退稅，在付款前出示護照並詢問該店與商品是否適用，確認退款業者與方式。",
+      "收好單據，需查驗的商品與護照一起帶到出境機場。"
+    ],
+    "jp": "この商品は免税の対象ですか。返金方法も教えてください。",
+    "zh": "這件商品可以退稅嗎？也請告訴我退款方式。",
+    "refs": [
+      "pon",
+      "cocolo",
+      "customs"
+    ],
+    "photos": [
+      "ponshukan"
+    ]
   },
   {
     "id": 22,
@@ -215,9 +530,25 @@
     "name": "新幹線",
     "sign": "東京方面",
     "action": "核對班次及停靠站",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.jreast.co.jp/e/stations/e285.html",
+    "photoStatus": "LICENSED_REFERENCE",
+    "recovery": "錯過指定席或車次只停東京，先找站員重新確認抵達與轉乘。",
+    "place": "yuzawa",
+    "floor": "越後湯澤 2F → 3F 月台",
+    "steps": [
+      "看往「上野・東京」方向的實際時間與月台。",
+      "核對票面及是否停上野；搭電梯到正確月台與車廂位置。",
+      "到上野後出 JR 閘口，依行李與入住安排前往寄物處或 Metro。"
+    ],
+    "jp": "この列車は上野に停まりますか。",
+    "zh": "這班車停上野嗎？",
+    "refs": [
+      "yjr",
+      "jrticket"
+    ],
+    "photos": [
+      "yuzawa-platform"
+    ]
   },
   {
     "id": 23,
@@ -225,9 +556,23 @@
     "name": "地下鐵",
     "sign": "銀座線",
     "action": "依實際住宿與目的地選方向",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.tokyometro.jp/station/ueno/index.html",
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "若看到日比谷線或往渋谷，回分岔處找橘色 G 與浅草方面。",
+    "place": "metro",
+    "floor": "Metro 上野 G16 → 淺草 G19",
+    "steps": [
+      "從 JR 出站找橘色 G 銀座線。",
+      "進 Metro 前確認票或每人 IC 卡，依「浅草方面」到月台。",
+      "從 G16 上野搭到 G19 淺草，帶行李先看有電梯的出口。"
+    ],
+    "jp": "銀座線の浅草方面のホームはどこですか。",
+    "zh": "銀座線往淺草的月台在哪裡？",
+    "refs": [
+      "metro",
+      "asakusa"
+    ],
+    "photos": []
   },
   {
     "id": 24,
@@ -235,9 +580,25 @@
     "name": "淺草",
     "sign": "雷門・仲見世",
     "action": "留意集合點",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.tokyometro.jp/lang_tcn/station/asakusa/index.html",
+    "photoStatus": "LICENSED_REFERENCE",
+    "recovery": "人潮擁擠先停在約定集合點，以附近地標或交番向人員求助。",
+    "place": "temple",
+    "floor": "淺草・地面",
+    "steps": [
+      "從淺草站往雷門，先在門外約好走散集合點。",
+      "由大燈籠進入仲見世，通往寶藏門及淺草寺本堂。",
+      "回上野時找銀座線 G19，搭往渋谷方向至 G16。"
+    ],
+    "jp": "雷門へはどの出口が近いですか。",
+    "zh": "哪個出口離雷門近？",
+    "refs": [
+      "asakusa",
+      "temple"
+    ],
+    "photos": [
+      "kaminarimon"
+    ]
   },
   {
     "id": 25,
@@ -245,9 +606,24 @@
     "name": "阿美橫町",
     "sign": "アメ横",
     "action": "購物後核對飯店地址",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.ameyoko.net/",
+    "photoStatus": "LICENSED_REFERENCE",
+    "recovery": "若走到御徒町，先定位車站，再決定折返或直接回住宿點。",
+    "place": "ame",
+    "floor": "上野・阿美橫町街面",
+    "steps": [
+      "從上野側看商店街拱門，沿高架旁逛街。",
+      "在轉入巷道前記下入口名或集合店家。",
+      "結束後開啟 1/19 住宿設定，依已確認地址入住。"
+    ],
+    "jp": "アメ横の上野駅側の入口はどこですか。",
+    "zh": "阿美橫町靠上野站的入口在哪裡？",
+    "refs": [
+      "ame"
+    ],
+    "photos": [
+      "ameyoko"
+    ]
   },
   {
     "id": 26,
@@ -255,9 +631,27 @@
     "name": "京成上野",
     "sign": "Skyliner",
     "action": "確認機場第二航廈班次",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.keisei.co.jp/keisei/tetudou/stationmap/pdf/us/101.pdf",
+    "photoStatus": "LICENSED_REFERENCE",
+    "recovery": "若車次延誤，在京成窗口確認下一班或替代交通，同時查華航報到截止。",
+    "place": "keisei",
+    "floor": "京成上野・B1 售票 → B2 月台",
+    "steps": [
+      "從最後一晚住宿前往京成上野，先看 CI105 航廈與報到時間。",
+      "購買或兌換四人的 Skyliner 指定席，目的地選空港第2ビル。",
+      "依車次上車，在成田機場第2・第3航廈站下車，帶齊行李。"
+    ],
+    "jp": "空港第2ビルまで、大人二人、小学生二人です。",
+    "zh": "到機場第二航廈站，兩大兩小。",
+    "refs": [
+      "ksueno",
+      "ksinfo",
+      "flight"
+    ],
+    "photos": [
+      "keisei-ueno",
+      "skyliner-seats"
+    ]
   },
   {
     "id": 27,
@@ -265,9 +659,24 @@
     "name": "機場出境大廳",
     "sign": "出発・3F",
     "action": "依實際航廈上樓",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.narita-airport.jp/en/access/train/railway-route-2/",
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "若誤往 T3，回分岔處找 T2；以當日航空公司公告為準。",
+    "place": "nrt",
+    "floor": "空港第2ビル B1 → T2 3F",
+    "steps": [
+      "出京成閘口後沿 T2 國際線出發標誌走。",
+      "搭電梯到 3F，找看板上的 CI105 與海關確認位置。",
+      "若有退稅品，先完成海關確認再交運行李。"
+    ],
+    "jp": "第2ターミナルの国際線出発ロビーはどちらですか。",
+    "zh": "第二航廈國際線出發大廳在哪裡？",
+    "refs": [
+      "arr",
+      "flight",
+      "tax"
+    ],
+    "photos": []
   },
   {
     "id": 28,
@@ -276,8 +685,23 @@
     "sign": "Customs Tax Refund",
     "action": "退稅商品託運前完成確認",
     "source": "https://www.narita-airport.jp/zh-tc/service/exchange/taxrefund/",
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "連不上指定 Wi-Fi 或護照讀取失敗，改走現場機台或洽海關。",
+    "place": "nrt",
+    "floor": "T2 出發 3F・安檢前",
+    "steps": [
+      "帶齊購物者護照與全部退稅商品，在交運行李前辦理海關確認。",
+      "可用現場免稅機台，或在指定區連接海關專用 Wi-Fi 後開啟 Visit Japan Web。",
+      "逐位購物者依畫面完成護照確認，留意下一步結果。"
+    ],
+    "jp": "免税品を預ける前に、税関の確認を受けたいです。",
+    "zh": "我想在託運免稅商品前完成海關確認。",
+    "refs": [
+      "tax",
+      "taxleaf",
+      "customs"
+    ],
+    "photos": []
   },
   {
     "id": 29,
@@ -285,9 +709,24 @@
     "name": "查驗結果",
     "sign": "GREEN / RED",
     "action": "依海關指示完成確認或查驗",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.customs.go.jp/kaigairyoko/taxrefund.htm",
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "顏色或訊息看不懂，保留畫面到海關櫃台，勿先離開管制區。",
+    "place": "nrt",
+    "floor": "T2 安檢前・海關確認",
+    "steps": [
+      "畫面為綠色表示該次海關確認完成。",
+      "若為紅色，帶護照及全部相關商品前往指定查驗處。",
+      "按海關人員指示完成後才託運相關行李；單有購物收據不能取代海關確認。"
+    ],
+    "jp": "赤い表示が出ました。検査場所はどこですか。",
+    "zh": "出現紅色提示，查驗地點在哪裡？",
+    "refs": [
+      "customs",
+      "taxleaf",
+      "tax"
+    ],
+    "photos": []
   },
   {
     "id": 30,
@@ -295,9 +734,23 @@
     "name": "退款",
     "sign": "Cash Refund",
     "action": "依商家退款方式操作，不假設均需機台",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.narita-airport.jp/zh-tc/service/exchange/taxrefund/",
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "機台不支援該業者時，按店家指示聯絡退款業者；不重做海關確認。",
+    "place": "nrt",
+    "floor": "成田・依店家退款業者",
+    "steps": [
+      "看收據或店家登記的退款方式；台灣信用卡等非現金方式依該業者線上指示追蹤。",
+      "選日圓現金且業者支援時，用官方地圖找相容機台，先分清安檢前或後。",
+      "記下憑據與查詢方式，按登機時間安排。"
+    ],
+    "jp": "このレシートの返金方法を確認できますか。",
+    "zh": "可以幫我確認這張收據的退款方式嗎？",
+    "refs": [
+      "tax",
+      "depart"
+    ],
+    "photos": []
   },
   {
     "id": 31,
@@ -305,9 +758,23 @@
     "name": "華航報到",
     "sign": "China Airlines",
     "action": "核對CI105及行李",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.narita-airport.jp/en/flight/airline-search/cal/",
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "櫃台更換或延誤時跟隨華航或航班看板最新通知。",
+    "place": "nrt",
+    "floor": "T2 3F・華航報到區",
+    "steps": [
+      "在看板確認 CI105、目的地台北桃園及當日櫃台。",
+      "備妥四本護照，完成報到、選位或核對已配的座位。",
+      "有免稅商品需先完成海關確認；交運後收好行李條與登機證。"
+    ],
+    "jp": "CI105便のチェックインカウンターはどこですか。",
+    "zh": "CI105 班機在哪個櫃台報到？",
+    "refs": [
+      "flight",
+      "depart"
+    ],
+    "photos": []
   },
   {
     "id": 32,
@@ -315,8 +782,22 @@
     "name": "安檢登機",
     "sign": "搭乗口",
     "action": "核對登機門及時間",
-    "source": null,
-    "photoStatus": "UNVERIFIED",
-    "recovery": "若標誌、日期、目的地或金額不符，停止操作並向現場人員確認。"
+    "source": "https://www.narita-airport.jp/zh-tc/airportguide/inter-dep/",
+    "photoStatus": "ORIGINAL_SOURCE",
+    "recovery": "若看板顯示 Gate Change，直接依新門號前往；接近截止時找華航地勤。",
+    "place": "nrt",
+    "floor": "T2 安檢 → 出境審查 → 登機門",
+    "steps": [
+      "帶登機證與護照進安檢，依現場指示放置行李及電子設備。",
+      "通過出境審查後，以看板再次核對 CI105 的登機門與開始登機時間。",
+      "四人在登機門前集合，點齊隨身物品再排隊。"
+    ],
+    "jp": "CI105便の搭乗口は変更になりましたか。",
+    "zh": "CI105 的登機門有更改嗎？",
+    "refs": [
+      "depart",
+      "flight"
+    ],
+    "photos": []
   }
 ]
