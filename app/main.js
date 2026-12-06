@@ -70,6 +70,16 @@ function gallery(s){
  const key=s.photos[Math.min(photoIndex,s.photos.length-1)],p=photos[key]
  return '<figure class="scene-photo"><button class="photo-btn" data-photo="'+key+'"><img src="'+p.file+'" alt="'+escape(p.title)+'"><span class="zoom-caption">放大與出處</span></button><figcaption>'+escape(p.title)+' · '+p.taken+' · '+escape(p.author.split(' This photo')[0])+'</figcaption></figure>'+(s.photos.length>1?'<div class="photo-tabs">'+s.photos.map((id,i)=>'<button class="pill" data-index="'+i+'" aria-pressed="'+(i===photoIndex)+'">'+(i+1)+' · '+escape(photos[id].title.split('・').at(-1))+'</button>').join('')+'</div>':'')
 }
+const extraPhrases=await read('extra-phrases')
+function phraseButtons(ids){
+ const keys=new Set(ids.map(String))
+ return extraPhrases.map(([targets,zh,jp],i)=>targets==='all'||targets.split(' ').some(id=>keys.has(id))?
+ '<button class="quiet phrase-line" data-extra="'+i+'"><strong>▷ '+escape(zh)+'</strong><span lang="ja">'+escape(jp)+'</span></button>':'').join('')
+}
+const heightControl=$('map-height')
+function applyHeight(value){heightControl.value=value;document.body.dataset.mapHeight=value}
+applyHeight(load('mapHeight','small'))
+heightControl.onchange=()=>{applyHeight(heightControl.value);save('mapHeight',heightControl.value);setExpanded(true)}
 function scenePane(){
  const s=getScene(),d=current(),i=d.stages.indexOf(s.id),opts=variants[s.id],q=mapQuery(s)
  return '<div class="subline"><span class="eyebrow">DAY 0'+(day+1)+' · '+(i+1)+' / '+d.stages.length+'</span>'+button('scene-index','換場景','index-btn')+'</div><h2>'+escape(sceneTitle(s))+'</h2><div class="floor">'+icon('pin',16)+escape(s.floor)+'</div><p class="sign">'+escape(s.sign)+'</p>'+
@@ -77,6 +87,7 @@ function scenePane(){
  gallery(s)+(s.photos.length?'':'<div class="row-actions">'+(s.refs.length?button('sources',icon('photo',17)+' 查看原站圖文'):'')+(isHotel(s.id)?button('hotel-'+s.id,'設定當晚住宿'):'')+'</div>')+
  '<ol class="guide-steps">'+s.steps.map((step,n)=>'<li><span class="num">'+(n+1)+'</span><span>'+escape(step)+'</span></li>').join('')+'</ol>'+
  '<div class="jp-card"><p class="jp" lang="ja">'+escape(s.jp)+'</p><p class="fine">'+escape(s.zh)+'</p><div class="row-actions">'+button('speak',icon('sound',17)+' 播放日文')+button('copy','複製日文')+'</div></div>'+
+ '<details><summary>更多現場日文</summary>'+phraseButtons([s.id])+'</details>'+
  '<details><summary>走錯、延誤或畫面不同時</summary><p>'+escape(s.recovery)+'</p></details>'+
  '<div class="row-actions">'+button('camera',icon('camera',17)+' 現場拍照')+(s.refs.length?button('sources','來源與樓層圖'):'')+(q?link('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q),'開啟地圖導航'):'')+'</div>'+
  '<div class="switches"><button class="quiet" data-action="prev" '+(i===0?'disabled':'')+'>上個場景</button>'+button('next',i===d.stages.length-1?'完成本日':'完成並繼續','cta')+'</div>'
@@ -99,7 +110,7 @@ async function speak(id=sceneId){const s=docs.get(String(id));stopAudio();audio=
 async function copy(t){try{await navigator.clipboard.writeText(t);notify('已複製。')}catch{modal('長按複製','<p class="tool-copy">'+escape(t)+'</p>')}}
 function camera(){const s=getScene();modal('現場拍照對照','<p class="tool-copy">目前場景：'+escape(sceneTitle(s))+'。對照「'+escape(s.sign)+'」與操作步驟。</p><label class="field">拍照或從相簿選圖<input id="camera-file" type="file" accept="image/*" capture="environment"></label><img id="local-photo" class="helper-photo" alt="本機選取的照片" hidden><p id="camera-status" class="fine">照片留在本機。若需要文字辨識，可自行將照片附到 ChatGPT，請先遮蔽護照及付款資料。</p><div class="row-actions">'+button('prompt','複製辨識問題')+link('https://chatgpt.com/','開啟 ChatGPT')+'</div><p class="warn">'+escape(s.recovery)+'</p>');$('camera-file').onchange=e=>{const file=e.target.files[0];if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null}const img=$('local-photo');img.hidden=true;if(!file)return;if(!file.type.startsWith('image/')){$('camera-status').textContent='請選取圖片。';return}objectURL=URL.createObjectURL(file);img.onload=()=>{img.hidden=false;$('camera-status').textContent='照片已在本機開啟，可比對現場標誌。'};img.onerror=()=>{$('camera-status').textContent='這個圖片格式無法顯示，可改選 JPEG 或 PNG。'};img.src=objectURL}}
 function offline(){modal('離線資料','<p class="tool-copy">'+(offlineReady?'離線包已儲存在這個瀏覽器。可關閉網路後重新開啟此網址。':'第一次需連網下載。請等此處顯示「離線包就緒」再關閉網路。')+'</p><p class="fine">五天路線、32 個實景場景、住宿設定、照片、日文音檔、區域衛星圖與地形均在包內。官方原站、精細連網圖磚及外部導航需要連線。</p>'+button('retry-offline','檢查離線包','quiet full'))}
-function phrases(){modal('今日可播放的日文','<label class="field">播放速度<select id="rate"><option value="1">正常</option><option value="0.75">慢速</option></select></label><div class="panel-list">'+current().stages.map(id=>{const s=docs.get(String(id));return '<button data-sound="'+s.id+'">'+icon('sound',18)+'<span><strong>'+escape(sceneTitle(s))+'</strong><br><span lang="ja">'+escape(s.jp)+'</span></span></button>'}).join('')+'</div>');$('rate').value=String(rate);$('rate').onchange=e=>{rate=Number(e.target.value);save('rate',rate);if(audio)audio.playbackRate=rate}}
+function phrases(){modal('今日可播放的日文','<label class="field">播放速度<select id="rate"><option value="1">正常</option><option value="0.75">慢速</option></select></label><div class="panel-list">'+current().stages.map(id=>{const s=docs.get(String(id));return '<button data-sound="'+s.id+'">'+icon('sound',18)+'<span><strong>'+escape(sceneTitle(s))+'</strong><br><span lang="ja">'+escape(s.jp)+'</span></span></button>'}).join('')+phraseButtons(current().stages)+'</div>');$('rate').value=String(rate);$('rate').onchange=e=>{rate=Number(e.target.value);save('rate',rate);if(audio)audio.playbackRate=rate}}
 function credits(){modal('圖資與授權',mapSources.map(x=>link(x.url,x.name,x.source)+'<p class="fine">'+escape(x.note)+'</p>').join('')+link('https://open-jtalk.sp.nitech.ac.jp/','日文語音・Open JTalk','HTS Voice “NIT ATR503 M001” · Nagoya Institute of Technology / Tokyo Institute of Technology · CC BY 3.0')+link('https://creativecommons.org/licenses/by/3.0/','語音授權')+'<p class="fine">每張實拍的作者、拍攝日期、授權及原始頁面位於「放大與出處」。</p>')}
 async function prepare(){
  if(!('serviceWorker' in navigator)){notify('這個瀏覽器無法安裝離線包。');return}
@@ -133,6 +144,11 @@ document.addEventListener('click',e=>{
  if(b.dataset.go)return navigate(b.dataset.go)
  if(b.dataset.place)return pickPlace(b.dataset.place)
  if(b.dataset.photo)return photoModal(b.dataset.photo)
+ if(b.dataset.extra!==undefined){
+  const i=Number(b.dataset.extra),jp=extraPhrases[i][2];stopAudio()
+  audio=new Audio('./assets/audio/extra-'+i+'.mp3');audio.playbackRate=rate
+  audio.play().catch(()=>notify('音訊未能播放，可出示日文文字。'));return
+ }
  if(b.dataset.sound)return speak(b.dataset.sound)
  if('index' in b.dataset){photoIndex=+b.dataset.index;render(false);return}
  if('choice' in b.dataset){choice=b.dataset.choice;if(sceneId===1)photoIndex=+choice;render(false);return}

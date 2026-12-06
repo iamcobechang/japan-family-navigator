@@ -11,3 +11,10 @@ dialog{color:var(--ink);border:1px solid #bcc9b9;background:var(--paper);padding
 @media(max-height:530px) and (orientation:landscape){:root{--header:32px}.mast{padding:3px 15px}.brandmark{height:32px;width:32px}.wordmark{display:none}.mast h1{font-size:18px}.tripmeta{display:flex;align-items:center;gap:12px}.network{min-height:32px;padding:4px 8px}.workspace{grid-template-columns:minmax(0,1fr) minmax(300px,43%)}.sheet nav#days{padding:5px 9px}.day{min-height:34px;display:flex;align-items:center;gap:3px}.pane{padding:9px 14px}.tabs{padding:2px}.tabs button{min-height:36px}.map-heading{left:6px;top:7px}.viewbar{right:6px;top:7px}.map-heading span,.map-heading #day-chip{padding:8px;font-size:12px}.map-buttons button{height:31px;width:35px}}
 @media(max-width:365px) and (orientation:portrait){#map-summary{display:none}.tabs button{gap:4px}.pane{padding-inline:12px}.sheet{min-height:242px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation-duration:.001ms!important}}
+.height-picker{display:none}.phrase-line{display:grid;width:100%;gap:4px;text-align:left;margin:5px 0}.phrase-line span{font-weight:400}
+@media(max-width:720px) and (orientation:portrait){
+.height-picker{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px}.height-picker select{font:inherit;min-height:36px;background:white;color:inherit;border:1px solid #b9c6b7;border-radius:8px;padding:0 12px}.sheet-handle{display:none}
+body[data-map-height] .sheet{min-height:0;max-height:none}
+body[data-map-height=small] .sheet{height:72%}body[data-map-height=medium] .sheet{height:59%}body[data-map-height=large] .sheet{height:44%}
+body[data-map-height=small] .map-buttons{grid-auto-flow:column;bottom:24px}
+}
