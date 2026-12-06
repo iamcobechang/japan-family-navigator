@@ -1,3 +1,4 @@
+import {fieldNotes} from './quick-guide.js'
 import {days,extras,resolvePlace,validStay,stays} from './trip.js'
 import {TripMap} from './map.js'
 import {icon} from './icons.js'
@@ -50,11 +51,16 @@ function pickPlace(id){
  modal(resolvePlace(id,hotels).name,sceneList(list))
 }
 function sceneList(list){return '<div class="panel-list">'+list.map(s=>'<button data-go="'+escape(s.id)+'">'+icon(finished.has(String(s.id))?'check':'pin',17)+'<span><strong>'+escape(sceneTitle(s))+'</strong><small class="fine"> '+escape(s.floor)+'</small></span></button>').join('')+'</div>'}
+function quickGuide(){
+ const cards=fieldNotes[day].map(([id,title,note])=>
+  '<button class="field-stop" data-go="'+id+'"><strong>'+escape(title)+icon('next',16)+'</strong>'+escape(note)+'</button>')
+ return '<section class="field-guide"><h3 class="section-title">今日隨身指引</h3>'+cards.join('')+'</section>'
+}
 function routePane(){
  const d=current(),count=d.stages.filter(id=>finished.has(String(id))).length,first=d.stages.find(i=>!finished.has(String(i)))??d.stages[0]
  const p=d.photo&&photos[d.photo]
  return '<div class="hero-route"><div><p class="eyebrow">2027 · 01.'+(16+day)+' / 星期'+d.weekday+'</p><h2>'+d.title+'</h2><p class="subtitle">'+d.sub+'</p></div>'+(p?'<button class="photo-stamp" data-photo="'+d.photo+'" aria-label="檢視照片與出處"><img src="'+p.file+'" alt="'+escape(p.title)+'"></button>':'<span class="stop-icon">'+icon('mountain',26)+'</span>')+'</div>'+
- '<button class="cta route-start" data-go="'+first+'"><span>'+icon('compass')+(count?'繼續本日導覽':'開始本日導覽')+'</span><span>'+count+' / '+d.stages.length+icon('next',15)+'</span></button><p class="small-lead">'+d.lead+'</p><h3 class="section-title">今日停靠</h3><ol class="stop-list">'+d.stops.map(id=>{const p=resolvePlace(id,hotels);return '<li><button data-place="'+id+'"><span class="stop-icon">'+icon(p.icon,19)+'</span><span><strong>'+escape(p.name)+'</strong><small>'+escape(p.detail)+'</small></span><span class="end">'+icon('next',16)+'</span></button></li>'}).join('')+'</ol><div class="row-actions">'+button('scene-index','所有操作場景')+button('overview','五天總覽')+'</div>'
+ '<button class="cta route-start" data-go="'+first+'"><span>'+icon('compass')+(count?'繼續本日導覽':'開始本日導覽')+'</span><span>'+count+' / '+d.stages.length+icon('next',15)+'</span></button><p class="small-lead">'+d.lead+'</p>'+quickGuide()+'<h3 class="section-title">今日停靠</h3><ol class="stop-list">'+d.stops.map(id=>{const p=resolvePlace(id,hotels);return '<li><button data-place="'+id+'"><span class="stop-icon">'+icon(p.icon,19)+'</span><span><strong>'+escape(p.name)+'</strong><small>'+escape(p.detail)+'</small></span><span class="end">'+icon('next',16)+'</span></button></li>'}).join('')+'</ol><div class="row-actions">'+button('scene-index','所有操作場景')+button('overview','五天總覽')+'</div>'
 }
 const variants={
  1:[['A 大廳','看 A 區出口上方的 Railway 標誌，依「A → B1」官方照片搭電梯或手扶梯。'],['B 大廳','從 B 區跟 Railway 指標下 B1，再和 A 區動線會合。']],
@@ -84,7 +90,8 @@ function scenePane(){
  const s=getScene(),d=current(),i=d.stages.indexOf(s.id),opts=variants[s.id],q=mapQuery(s)
  return '<div class="subline"><span class="eyebrow">DAY 0'+(day+1)+' · '+(i+1)+' / '+d.stages.length+'</span>'+button('scene-index','換場景','index-btn')+'</div><h2>'+escape(sceneTitle(s))+'</h2><div class="floor">'+icon('pin',16)+escape(s.floor)+'</div><p class="sign">'+escape(s.sign)+'</p>'+
  (opts?'<div class="choices">'+opts.map(([title],j)=>'<button class="pill" data-choice="'+j+'" aria-pressed="'+(choice===String(j))+'">'+title+'</button>').join('')+'</div>'+(choice!==''?'<p class="tool-copy">'+opts[Number(choice)][1]+'</p>':''):'')+
- gallery(s)+(s.photos.length?'':'<div class="row-actions">'+(s.refs.length?button('sources',icon('photo',17)+' 查看原站圖文'):'')+(isHotel(s.id)?button('hotel-'+s.id,'設定當晚住宿'):'')+'</div>')+
+ fieldNotes[day].filter(([id])=>id===s.id).map(([,title,note])=>'<aside class="field-note"><strong>'+escape(title)+'</strong>'+escape(note)+'</aside>').join('')+
+ gallery(s)+(s.photos.length?'':'<div class="row-actions">'+(s.refs.length?button('sources',icon('photo',17)+' 原站圖文（需連網）'):'')+(isHotel(s.id)?button('hotel-'+s.id,'設定當晚住宿'):'')+'</div>')+
  '<ol class="guide-steps">'+s.steps.map((step,n)=>'<li><span class="num">'+(n+1)+'</span><span>'+escape(step)+'</span></li>').join('')+'</ol>'+
  '<div class="jp-card"><p class="jp" lang="ja">'+escape(s.jp)+'</p><p class="fine">'+escape(s.zh)+'</p><div class="row-actions">'+button('speak',icon('sound',17)+' 播放日文')+button('copy','複製日文')+'</div></div>'+
  '<details><summary>更多現場日文</summary>'+phraseButtons([s.id])+'</details>'+
@@ -99,6 +106,7 @@ function toolsPane(){
  item('offline','offline','離線資料',offlineReady?'已保存地圖、實景與日文音檔':'檢查下載狀態')+item('camera','camera','現場拍照對照','車票、售票機、菜單或站內指標')+item('phrases','sound','日文語音','依今天的場景播放或複製')+item('overview','route','五天路線總覽','顯示全部地標與交通路段')+item('credits','layers','地圖與授權','底圖、衛星影像、鐵路與地形資料')
 }
 function render(reset=true){
+ save('resumeScene',tab==='scene')
  $('sheet').classList.toggle('extended',tab==='scene')
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el.dataset.tab===tab))
  const pane=$('pane'),scroll=pane.scrollTop;pane.innerHTML=tab==='route'?routePane():tab==='scene'?scenePane():toolsPane();pane.scrollTop=reset?0:scroll
@@ -109,15 +117,20 @@ async function speak(id=sceneId){const s=docs.get(String(id));stopAudio();audio=
  try{await audio.play();notify(rate<1?'正在慢速播放日文。':'正在播放日文。')}catch{if(window.speechSynthesis){const utter=new SpeechSynthesisUtterance(s.jp);utter.lang='ja-JP';utter.rate=rate;utter.onerror=()=>notify('此裝置目前無法播放，可直接出示日文文字。');speechSynthesis.speak(utter)}else notify('無法播放，請出示或複製日文。')}}
 async function copy(t){try{await navigator.clipboard.writeText(t);notify('已複製。')}catch{modal('長按複製','<p class="tool-copy">'+escape(t)+'</p>')}}
 function camera(){const s=getScene();modal('現場拍照對照','<p class="tool-copy">目前場景：'+escape(sceneTitle(s))+'。對照「'+escape(s.sign)+'」與操作步驟。</p><label class="field">拍照或從相簿選圖<input id="camera-file" type="file" accept="image/*" capture="environment"></label><img id="local-photo" class="helper-photo" alt="本機選取的照片" hidden><p id="camera-status" class="fine">照片留在本機。若需要文字辨識，可自行將照片附到 ChatGPT，請先遮蔽護照及付款資料。</p><div class="row-actions">'+button('prompt','複製辨識問題')+link('https://chatgpt.com/','開啟 ChatGPT')+'</div><p class="warn">'+escape(s.recovery)+'</p>');$('camera-file').onchange=e=>{const file=e.target.files[0];if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null}const img=$('local-photo');img.hidden=true;if(!file)return;if(!file.type.startsWith('image/')){$('camera-status').textContent='請選取圖片。';return}objectURL=URL.createObjectURL(file);img.onload=()=>{img.hidden=false;$('camera-status').textContent='照片已在本機開啟，可比對現場標誌。'};img.onerror=()=>{$('camera-status').textContent='這個圖片格式無法顯示，可改選 JPEG 或 PNG。'};img.src=objectURL}}
-function offline(){modal('離線資料','<p class="tool-copy">'+(offlineReady?'離線包已儲存在這個瀏覽器。可關閉網路後重新開啟此網址。':'第一次需連網下載。請等此處顯示「離線包就緒」再關閉網路。')+'</p><p class="fine">五天路線、32 個實景場景、住宿設定、照片、日文音檔、區域衛星圖與地形均在包內。官方原站、精細連網圖磚及外部導航需要連線。</p>'+button('retry-offline','檢查離線包','quiet full'))}
+function offline(){modal('離線資料','<p class="tool-copy">'+(offlineReady?'離線包已儲存在這個瀏覽器。可關閉網路後重新開啟此網址。':'第一次需連網下載。請等此處顯示「離線包就緒」再關閉網路。')+'</p><p class="fine">已納入五天路線、20 張隨身指引、32 個實景場景、15 張照片、60 段日文語音、區域衛星圖與地形。官方原站、精細連網圖磚及外部導航需要連線。</p>'+button('retry-offline','檢查離線包','quiet full'))}
 function phrases(){modal('今日可播放的日文','<label class="field">播放速度<select id="rate"><option value="1">正常</option><option value="0.75">慢速</option></select></label><div class="panel-list">'+current().stages.map(id=>{const s=docs.get(String(id));return '<button data-sound="'+s.id+'">'+icon('sound',18)+'<span><strong>'+escape(sceneTitle(s))+'</strong><br><span lang="ja">'+escape(s.jp)+'</span></span></button>'}).join('')+phraseButtons(current().stages)+'</div>');$('rate').value=String(rate);$('rate').onchange=e=>{rate=Number(e.target.value);save('rate',rate);if(audio)audio.playbackRate=rate}}
 function credits(){modal('圖資與授權',mapSources.map(x=>link(x.url,x.name,x.source)+'<p class="fine">'+escape(x.note)+'</p>').join('')+link('https://open-jtalk.sp.nitech.ac.jp/','日文語音・Open JTalk','HTS Voice “NIT ATR503 M001” · Nagoya Institute of Technology / Tokyo Institute of Technology · CC BY 3.0')+link('https://creativecommons.org/licenses/by/3.0/','語音授權')+'<p class="fine">每張實拍的作者、拍攝日期、授權及原始頁面位於「放大與出處」。</p>')}
 async function prepare(){
  if(!('serviceWorker' in navigator)){notify('這個瀏覽器無法安裝離線包。');return}
  try{const reg=await navigator.serviceWorker.register('./sw.js');worker=reg
  const fail=w=>w?.addEventListener('statechange',()=>{if(w.state==='redundant'&&!offlineReady)notify('離線包下載中斷，連網後可重新檢查。')});fail(reg.installing);reg.addEventListener('updatefound',()=>fail(reg.installing))
- const ready=await navigator.serviceWorker.ready;const ch=new MessageChannel();ch.port1.onmessage=e=>{offlineReady=e.data?.ready===true;status();if(tab==='tools')render(false);if($('dialog').open&&$('dialog-title').textContent==='離線資料')offline()};ready.active?.postMessage({type:'check'},[ch.port2])
+ navigator.serviceWorker.oncontrollerchange=()=>checkPack(navigator.serviceWorker.controller)
+ const ready=await navigator.serviceWorker.ready
+ checkPack(ready.active)
  }catch{notify('離線包暫時無法儲存，可連網後重試。')}
+}
+function checkPack(active){
+ const ch=new MessageChannel();ch.port1.onmessage=e=>{offlineReady=e.data?.ready===true;status();if(tab==='tools')render(false);if($('dialog').open&&$('dialog-title').textContent==='離線資料')offline()};active?.postMessage({type:'check'},[ch.port2])
 }
 function action(a){
  const s=getScene(),seq=current().stages,i=seq.indexOf(sceneId)
@@ -158,7 +171,10 @@ async function init(){
  const [sc,p,so,areas,tracks,creditsData]=await Promise.all(['scenes-v6','photos-v6','sources-v6','maps-v6','tracks-v6','map-sources'].map(read))
  docs=new Map([...sc,...extras].map(s=>[String(s.id),s]));photos=p;sources=so;mapSources=creditsData
  const saved=Number(load('day',0));day=Number.isInteger(saved)&&saved>=0&&saved<5?saved:0;sceneId=keyFor(load('scene',null))??current().stages[0]
- map=new TripMap(areas,tracks,pickPlace,notify);daysBar();render();map.setScene(day,null,hotels,'day');status()
+ map=new TripMap(areas,tracks,pickPlace,notify);daysBar()
+ if(load('resumeScene',false))navigate(sceneId)
+ else {render();map.setScene(day,null,hotels,'day')}
+ status()
  $('fit').onclick=()=>{map.fit();$('map-summary').textContent=current().title}
  $('zoom-in').onclick=()=>map.zoom(1);$('zoom-out').onclick=()=>map.zoom(-1);$('locate').onclick=()=>map.position()
  $('map-credit').onclick=credits;$('network').onclick=offline

@@ -18,3 +18,4 @@ body[data-map-height] .sheet{min-height:0;max-height:none}
 body[data-map-height=small] .sheet{height:72%}body[data-map-height=medium] .sheet{height:59%}body[data-map-height=large] .sheet{height:44%}
 body[data-map-height=small] .map-buttons{grid-auto-flow:column;bottom:24px}
 }
+.field-guide{margin-bottom:18px}.field-stop,.field-note{display:block;text-align:left;width:100%;font-size:15px;line-height:1.6;color:#304b46;padding:12px 4px;border-bottom:1px solid var(--line)}.field-stop strong,.field-note strong{display:flex;justify-content:space-between;align-items:center;color:#006858;font-size:16px;margin-bottom:3px}.field-note{background:#edf6f1;border:0;border-radius:12px;margin:10px 0;padding:12px}
