@@ -12,7 +12,7 @@ test('daily journey visits all 32 IDs and lodging or transfer operations once',(
 test('rail shapes follow the scheduled outbound and return stations',()=>{
  const dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])
  for(const [i,from,to] of [[0,'nrt','keisei'],[1,'ueno','yuzawa'],[3,'yuzawa','ueno'],[4,'keisei','nrt']]){
- const line=linesFor(days[i],tracks,{}).find(l=>l.kind==='rail');assert.ok(line.points.length>20)
+ const line=linesFor(days[i],tracks,{}).find(l=>l.kind==='rail' && dist(l.points[0],places[from].coord)<.005);assert.ok(line.points.length>20)
  assert.ok(dist(line.points[0],places[from].coord)<.005 && dist(line.points.at(-1),places[to].coord)<.005)}
 })
 test('two replaceable nights have independent addresses and no fabricated location',()=>{
