@@ -1,3 +1,4 @@
+import {liveGuide,playStream,weather} from './live.js'
 import {refundGuide} from './refund.js'
 import {booked} from './trip.js'
 import {terminalGuide} from './terminal.js'
@@ -32,7 +33,7 @@ function modal(title,html){$('dialog-title').textContent=title;$('dialog-body').
 function close(){if($('dialog').open)$('dialog').close()}
 $('dialog-close').onclick=close
 $('dialog').onclick=e=>{if(e.target===$('dialog')){const b=$('dialog').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()}}
-$('dialog').addEventListener('close',()=>{if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null}})
+$('dialog').addEventListener('close',()=>{if($('live-guide')){$('dialog-body').replaceChildren();window.speechSynthesis?.cancel()}if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null}})
 function status(){const online=navigator.onLine;$('network').classList.toggle('off',!online);$('net-label').textContent=online?(offlineReady?'離線包就緒':'連線中'):(offlineReady?'離線使用中':'已離線');$('map-credit').textContent=map?.kind==='satellite'?'NASA · 地理院タイル · © Axelspace':'© OpenStreetMap · 地理院タイル'}
 function daysBar(){
  $('days').innerHTML=days.map((d,i)=>'<button class="day" data-day="'+i+'" aria-pressed="'+(day===i)+'" aria-label="'+d.date+' 星期'+d.weekday+'"><span class="date">'+d.date+'</span><span>'+d.weekday+'</span></button>').join('')
@@ -65,7 +66,7 @@ function routePane(){
  const d=current(),count=d.stages.filter(id=>finished.has(String(id))).length,first=d.stages.find(i=>!finished.has(String(i)))??d.stages[0]
  const p=d.photo&&photos[d.photo]
  return '<div class="hero-route"><div><p class="eyebrow">2027 · 01.'+(16+day)+' / 星期'+d.weekday+'</p><h2>'+d.title+'</h2><p class="subtitle">'+d.sub+'</p></div>'+(p?'<button class="photo-stamp" data-photo="'+d.photo+'" aria-label="檢視照片與出處"><img src="'+p.file+'" alt="'+escape(p.title)+'"></button>':'<span class="stop-icon">'+icon('mountain',26)+'</span>')+'</div>'+
- '<button class="cta route-start" data-go="'+first+'"><span>'+icon('compass')+(count?'繼續本日導覽':'開始本日導覽')+'</span><span>'+count+' / '+d.stages.length+icon('next',15)+'</span></button><p class="small-lead">'+d.lead+'</p>'+(day>=3?button('refund',day===4?'託運前必看 · 成田退稅流程':'購物前必看 · 免稅新制','quiet full'):'')+hotelInfo(['stay16','stay16',null,'stay19','stay19'][day])+quickGuide()+'<h3 class="section-title">今日停靠</h3><ol class="stop-list">'+d.stops.map(id=>{const p=resolvePlace(id,hotels);return '<li><button data-place="'+id+'"><span class="stop-icon">'+icon(p.icon,19)+'</span><span><strong>'+escape(p.name)+'</strong><small>'+escape(p.detail)+'</small></span><span class="end">'+icon('next',16)+'</span></button></li>'}).join('')+'</ol><div class="row-actions">'+button('scene-index','所有操作場景')+button('overview','五天總覽')+'</div>'
+ '<button class="cta route-start" data-go="'+first+'"><span>'+icon('compass')+(count?'繼續本日導覽':'開始本日導覽')+'</span><span>'+count+' / '+d.stages.length+icon('next',15)+'</span></button><p class="small-lead">'+d.lead+'</p>'+(day>=3?button('refund',day===4?'託運前必看 · 成田退稅流程':'購物前必看 · 免稅新制','quiet full'):'')+button('live',icon('photo',17)+' 沿途直播與天氣','quiet full')+hotelInfo(['stay16','stay16',null,'stay19','stay19'][day])+quickGuide()+'<h3 class="section-title">今日停靠</h3><ol class="stop-list">'+d.stops.map(id=>{const p=resolvePlace(id,hotels);return '<li><button data-place="'+id+'"><span class="stop-icon">'+icon(p.icon,19)+'</span><span><strong>'+escape(p.name)+'</strong><small>'+escape(p.detail)+'</small></span><span class="end">'+icon('next',16)+'</span></button></li>'}).join('')+'</ol><div class="row-actions">'+button('scene-index','所有操作場景')+button('overview','五天總覽')+'</div>'
 }
 const variants={
  1:[['A 大廳','看 A 區出口上方的 Railway 標誌，依「A → B1」官方照片搭電梯或手扶梯。'],['B 大廳','從 B 區跟 Railway 指標下 B1，再和 A 區動線會合。']],
@@ -118,6 +119,7 @@ function scenePane(){
 function toolsPane(){
  const item=(a,ico,name,note)=>button(a,'<span class="stop-icon">'+icon(ico)+'</span><span><strong>'+name+'</strong><small>'+escape(note)+'</small></span><span class="end">'+icon('next',16)+'</span>','tool-link')
  return '<p class="eyebrow">2027 · 01.16 — 01.20</p><h2>旅途工具</h2>'+
+ item('live','photo','沿途直播與天氣','依日期查看公開鏡頭、天氣與交通資訊')+
  item('refund','bag','日本退稅新制','購物登記、海關確認與退款 · 離線可讀')+
  item('hotel-stay16','bed','1/16 東京住宿',hotels.stay16?.name||'第一晚・尚待設定')+item('hotel-stay19','bed','1/19 東京住宿',hotels.stay19?.name||'最後一晚・尚待設定')+
  item('offline','offline','離線資料',offlineReady?'已保存地圖、實景與日文音檔':'檢查下載狀態')+item('camera','camera','現場拍照對照','車票、售票機、菜單或站內指標')+item('phrases','sound','日文語音','依今天的場景播放或複製')+item('overview','route','五天路線總覽','顯示全部地標與交通路段')+item('credits','layers','地圖與授權','底圖、衛星影像、鐵路與地形資料')
@@ -164,6 +166,14 @@ function action(a){
  case 'sources':modal('實景與樓層圖',sourceCards(s));break
  case 'phrases':phrases();break
  case 'credits':credits();break
+ case 'live':modal('沿途直播與天氣',liveGuide(day,link));break
+ case 'weather':weather(day);break
+ case 'read-weather':{
+  if(!window.speechSynthesis){notify('此裝置不支援朗讀。');break}
+  stopAudio()
+  const voice=new SpeechSynthesisUtterance($('conditions').textContent.replaceAll('°C','度').replaceAll(' mm','毫米').replaceAll(' cm','公分'))
+  voice.lang='zh-TW';voice.onerror=()=>notify('無法朗讀，請查看文字。');speechSynthesis.speak(voice);break
+ }
  case 'refund':modal('日本退稅新制 · 五步驟',refundGuide(link));break
  case 'offline':offline();break
  case 'retry-offline':if(worker)worker.update().catch(()=>{});prepare();notify(offlineReady?'目前裝置已有離線包。':'正在檢查離線資料。');break
@@ -174,6 +184,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.tab)return showTab(b.dataset.tab)
  if(b.dataset.go)return navigate(b.dataset.go)
  if(b.dataset.place)return pickPlace(b.dataset.place)
+ if(b.dataset.stream)return playStream(b)
  if(b.dataset.photo)return photoModal(b.dataset.photo)
  if(b.dataset.extra!==undefined){
   const i=Number(b.dataset.extra),jp=extraPhrases[i][2];stopAudio()
@@ -199,7 +210,7 @@ async function init(){
  $('layer').onclick=()=>{map.setLayer(map.kind==='street'?'satellite':'street');$('layer-label').textContent=map.kind==='street'?'衛星':'街道';$('layer').classList.toggle('chosen',map.kind==='satellite');status()}
  $('tilt').onclick=()=>map.tilt();$('map-region').addEventListener('viewchange',()=>{$('tilt').setAttribute('aria-pressed',String(!!map.gl));$('tilt').textContent=map.gl?'2D 平面':'3D 地形'})
  $('collapse').onclick=()=>setExpanded($('sheet').classList.contains('collapsed'))
- for(const type of ['online','offline'])window.addEventListener(type,()=>{map.network();status()})
+ for(const type of ['online','offline'])window.addEventListener(type,()=>{map.network();status();if($('dialog').open&&$('live-guide'))action('live')})
  document.addEventListener('error',e=>{const img=e.target;if(img?.closest?.('.scene-photo')&&img.tagName==='IMG'){const frame=img.closest('figure');frame.querySelector('figcaption').textContent='圖片讀取失敗。點選「來源與樓層圖」查看原站。'}},true)
  prepare()
 }
