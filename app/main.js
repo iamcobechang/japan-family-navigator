@@ -1,3 +1,4 @@
+import {refundGuide} from './refund.js'
 import {booked} from './trip.js'
 import {terminalGuide} from './terminal.js'
 import {fieldNotes} from './quick-guide.js'
@@ -64,15 +65,15 @@ function routePane(){
  const d=current(),count=d.stages.filter(id=>finished.has(String(id))).length,first=d.stages.find(i=>!finished.has(String(i)))??d.stages[0]
  const p=d.photo&&photos[d.photo]
  return '<div class="hero-route"><div><p class="eyebrow">2027 · 01.'+(16+day)+' / 星期'+d.weekday+'</p><h2>'+d.title+'</h2><p class="subtitle">'+d.sub+'</p></div>'+(p?'<button class="photo-stamp" data-photo="'+d.photo+'" aria-label="檢視照片與出處"><img src="'+p.file+'" alt="'+escape(p.title)+'"></button>':'<span class="stop-icon">'+icon('mountain',26)+'</span>')+'</div>'+
- '<button class="cta route-start" data-go="'+first+'"><span>'+icon('compass')+(count?'繼續本日導覽':'開始本日導覽')+'</span><span>'+count+' / '+d.stages.length+icon('next',15)+'</span></button><p class="small-lead">'+d.lead+'</p>'+hotelInfo(['stay16','stay16',null,'stay19','stay19'][day])+quickGuide()+'<h3 class="section-title">今日停靠</h3><ol class="stop-list">'+d.stops.map(id=>{const p=resolvePlace(id,hotels);return '<li><button data-place="'+id+'"><span class="stop-icon">'+icon(p.icon,19)+'</span><span><strong>'+escape(p.name)+'</strong><small>'+escape(p.detail)+'</small></span><span class="end">'+icon('next',16)+'</span></button></li>'}).join('')+'</ol><div class="row-actions">'+button('scene-index','所有操作場景')+button('overview','五天總覽')+'</div>'
+ '<button class="cta route-start" data-go="'+first+'"><span>'+icon('compass')+(count?'繼續本日導覽':'開始本日導覽')+'</span><span>'+count+' / '+d.stages.length+icon('next',15)+'</span></button><p class="small-lead">'+d.lead+'</p>'+(day>=3?button('refund',day===4?'託運前必看 · 成田退稅流程':'購物前必看 · 免稅新制','quiet full'):'')+hotelInfo(['stay16','stay16',null,'stay19','stay19'][day])+quickGuide()+'<h3 class="section-title">今日停靠</h3><ol class="stop-list">'+d.stops.map(id=>{const p=resolvePlace(id,hotels);return '<li><button data-place="'+id+'"><span class="stop-icon">'+icon(p.icon,19)+'</span><span><strong>'+escape(p.name)+'</strong><small>'+escape(p.detail)+'</small></span><span class="end">'+icon('next',16)+'</span></button></li>'}).join('')+'</ol><div class="row-actions">'+button('scene-index','所有操作場景')+button('overview','五天總覽')+'</div>'
 }
 const variants={
  1:[['A 大廳','看 A 區出口上方的 Railway 標誌，依「A → B1」官方照片搭電梯或手扶梯。'],['B 大廳','從 B 區跟 Railway 指標下 B1，再和 A 區動線會合。']],
  3:[['現場買票','確認買的是包含基本車資與指定席的票種。'],['已有兌換券','先看憑證標示的兌換處與條碼，交由窗口配位。']],
  8:[['尚未購票','選購指定席、出發日、起訖站與兩大兩小。'],['已有預約','依購票信使用領票或已綁定的交通 IC 卡。']],
- 28:[['使用手機','在 T2 出發 3F 安檢前連接 Customs_WiFi_For_TaxRefund，再開啟 Visit Japan Web。'],['使用機台','在現場免稅機台依畫面讀取購物者護照，保留全部商品供查驗。']],
+ 28:[['使用手機','在 T2 出發 3F 安檢前連接 Customs_WiFi_For_TaxRefund（密碼 jcustoms），再開啟 Visit Japan Web。'],['使用機台','在現場免稅機台依畫面讀取購物者護照，保留全部商品供查驗。']],
  29:[['綠色結果','此購物者的海關確認已完成，接著依店家退款方式辦理。'],['紅色結果','先帶護照及商品到指定海關查驗處，完成後再託運。']],
- 30:[['現金退款','查清相容業者與安檢前／後的位置，再用日圓現金退款機。'],['信用卡等非現金','依商家或業者的購物紀錄完成線上程序，保留憑據。']]
+ 30:[['現金退款','先核對退款業者。T2 主樓 3F 安檢前及安檢後的 CASH JAPAN 支援名單不同，請在過安檢前確認領款地點。'],['信用卡等非現金','依商家或業者的購物紀錄完成線上程序，保留憑據。']]
 }
 function floorGuide(s){
  return s.place==='nrt'?terminalGuide(s.day==='1/20',photos):''
@@ -104,6 +105,7 @@ function scenePane(){
  return '<div class="subline"><span class="eyebrow">DAY 0'+(day+1)+' · '+(i+1)+' / '+d.stages.length+'</span>'+button('scene-index','換場景','index-btn')+'</div><h2>'+escape(sceneTitle(s))+'</h2><div class="floor">'+icon('pin',16)+escape(s.floor)+'</div><p class="sign">'+escape(s.sign)+'</p>'+
  (opts?'<div class="choices">'+opts.map(([title],j)=>'<button class="pill" data-choice="'+j+'" aria-pressed="'+(choice===String(j))+'">'+title+'</button>').join('')+'</div>'+(choice!==''?'<p class="tool-copy">'+opts[Number(choice)][1]+'</p>':''):'')+
  fieldNotes[day].filter(([id])=>id===s.id).map(([,title,note])=>'<aside class="field-note"><strong>'+escape(title)+'</strong>'+escape(note)+'</aside>').join('')+
+ ([21,25,26,27,28,29,30,31,32].includes(s.id)?button('refund','退稅新制 · 查看完整流程','quiet full'):'')+
  hotelInfo(s.id)+(s.place==='nrt'?button('sources','查看離線樓層動線','quiet full'):'')+
  gallery(s)+(s.photos.length?'':'<div class="row-actions">'+(s.refs.length?button('sources',icon('photo',17)+' 原站圖文（需連網）'):'')+(isHotel(s.id)?button('hotel-'+s.id,'設定當晚住宿'):'')+'</div>')+
  '<ol class="guide-steps">'+s.steps.map((step,n)=>'<li><span class="num">'+(n+1)+'</span><span>'+escape(step)+'</span></li>').join('')+'</ol>'+
@@ -116,6 +118,7 @@ function scenePane(){
 function toolsPane(){
  const item=(a,ico,name,note)=>button(a,'<span class="stop-icon">'+icon(ico)+'</span><span><strong>'+name+'</strong><small>'+escape(note)+'</small></span><span class="end">'+icon('next',16)+'</span>','tool-link')
  return '<p class="eyebrow">2027 · 01.16 — 01.20</p><h2>旅途工具</h2>'+
+ item('refund','bag','日本退稅新制','購物登記、海關確認與退款 · 離線可讀')+
  item('hotel-stay16','bed','1/16 東京住宿',hotels.stay16?.name||'第一晚・尚待設定')+item('hotel-stay19','bed','1/19 東京住宿',hotels.stay19?.name||'最後一晚・尚待設定')+
  item('offline','offline','離線資料',offlineReady?'已保存地圖、實景與日文音檔':'檢查下載狀態')+item('camera','camera','現場拍照對照','車票、售票機、菜單或站內指標')+item('phrases','sound','日文語音','依今天的場景播放或複製')+item('overview','route','五天路線總覽','顯示全部地標與交通路段')+item('credits','layers','地圖與授權','底圖、衛星影像、鐵路與地形資料')
 }
@@ -161,6 +164,7 @@ function action(a){
  case 'sources':modal('實景與樓層圖',sourceCards(s));break
  case 'phrases':phrases();break
  case 'credits':credits();break
+ case 'refund':modal('日本退稅新制 · 五步驟',refundGuide(link));break
  case 'offline':offline();break
  case 'retry-offline':if(worker)worker.update().catch(()=>{});prepare();notify(offlineReady?'目前裝置已有離線包。':'正在檢查離線資料。');break
  }}
