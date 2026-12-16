@@ -1,0 +1,42 @@
+[
+  {
+    "browser": "Chromium touch emulation",
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        568
+      ],
+      [
+        430,
+        932
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "total": 36,
+    "images": 12,
+    "offline": true,
+    "dayResume": 5,
+    "shuttleDirections": 2,
+    "jump": true,
+    "emergency": true,
+    "errors": []
+  },
+  {
+    "engine": "WebKit",
+    "version": "26.5",
+    "device": "iPhone 13 emulation",
+    "localServerStopped": true,
+    "transfers": true,
+    "bus": true,
+    "resume": true,
+    "childHelp": true,
+    "pageErrors": []
+  }
+]

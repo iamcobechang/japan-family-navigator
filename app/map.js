@@ -1,5 +1,5 @@
 import {icon} from './icons.js'
-import {days,resolvePlace,linesFor} from './trip.js'
+import {days,resolvePlace,linesFor,stopsFor} from './trip.js'
 
 const GSI='https://cyberjapandata.gsi.go.jp/xyz/'
 const liveURL=(id,ext)=>GSI+id+'/{z}/{x}/{y}.'+ext
@@ -56,7 +56,7 @@ export class TripMap {
  }
  setScene(day,active,hotels,focus='day',all=false){
   this.day=day;this.active=active;this.hotels=hotels
-  const current=all?days:[days[day]],ids=[...new Set(current.flatMap(d=>d.stops))]
+  const current=all?days:[days[day]],ids=[...new Set(current.flatMap(d=>stopsFor(d,hotels)))]
   this.points=ids.map(id=>({id,...resolvePlace(id,hotels)})).filter(p=>p.coord)
   this.lines=current.flatMap(d=>linesFor(d,this.tracks,hotels))
   this.routes.clearLayers();this.markers.clearLayers()

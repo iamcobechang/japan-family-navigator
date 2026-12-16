@@ -18,6 +18,7 @@
  <div class="identity"><span class="brandmark"><img src="./assets/icons/compass.svg" alt=""></span><div><p class="wordmark">Japan Family Navigator</p><h1>日本家庭旅圖</h1></div></div>
  <div class="tripmeta"><span>東京・越後湯澤</span><b>2027.01.16 — 01.20</b></div>
  <button id="network" class="network" title="離線資料狀態"><span class="dot"></span><span id="net-label">連線中</span></button>
+ <button class="help-now" data-family="help">迷路求助</button>
 </header>
 <main class="workspace">
  <section id="map-region" aria-label="行程地圖" class="map-region">
@@ -34,7 +35,7 @@
   <nav id="tabs" class="tabs" aria-label="主要功能"><button data-tab="route"><span data-icon="route"></span>每日路線</button><button data-tab="scene"><span data-icon="photo"></span>實景導航</button><button data-tab="tools"><span data-icon="tools"></span>旅途工具</button></nav>
  </section>
 </main>
-<dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="dialog-close" aria-label="關閉視窗" data-icon="close"></button></div><div id="dialog-body"></div></dialog>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="dialog-help" data-family="help">求助</button><button id="dialog-close" aria-label="關閉視窗" data-icon="close"></button></div><div id="dialog-body"></div></dialog>
 <div id="notice" class="notice" role="status"></div>
 <noscript>請啟用 JavaScript 以操作地圖及離線行程。</noscript>
 <script src="./vendor/leaflet.js"></script>
