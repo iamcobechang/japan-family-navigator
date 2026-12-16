@@ -43,6 +43,13 @@ export function familyGuide({state,modal,escape,link,load,save,stopAudio,close,n
  function bus(day){
   return '<details class="bus-times"><summary>'+when()+(day===1?' 案内所発 → 飯店':' ホテル発 → 車站')+' · 查下一班</summary><p>請輸入全家到候車處的日本時間。列出該時間之後的班次。</p><label>到候車處 <input type="time" id="bus-time" required></label><p id="bus-result" role="status"></p><strong>當日班次</strong><p class="times">'+busTimes[day].split(' ').map(x=>'<span>'+x+'</span>').join('')+'</p><p>免預約，依序上車。滿座須等下一班，風雪可能影響營運。表定時間不代表還有座位。</p><a href="tel:+81257872811" class="quiet full">天使飯店 +81 25 787 2811</a>'+link(refs[4][1],'飯店官方時刻表 · 需連網')+'</details>'
  }
+ const directions=[
+  ['下機後找「到着」','找火車圖案，下到 B1','到京成櫃台買票或換票','拿車票對發車看板','到京成上野再下車','照地址走到今晚飯店','吃完回飯店'],
+  ['從飯店走到 JR 上野站','領四人的新幹線票','找新幹線轉乘閘口','核對車次，再去月台','到越後湯澤下車','出閘後往左找西口','走到飯店的接駁案內所','搭接駁車到飯店入住'],
+  ['先問今天能不能玩雪','去租雪衣和長靴','找兒童玩雪區入口','還裝備，再去吃飯','約好泡湯後的集合點'],
+  ['在飯店等回車站的巴士','進站先找新幹線閘口','搭車回上野','上野搭銀座線去淺草','出站找雷門','搭銀座線回上野','逛完取回寄放的行李','搭到田原町下車','照地址去飯店入住'],
+  ['退房，前往上野','找京成上野的 Skyliner','提前一站，在第二航廈下車','上三樓找 CI105','有退稅品，先找海關','去華航櫃台交行李','核對登機門，再去登機']
+ ]
  function show(i){
   const {day,photos}=state(),steps=plan()
   if(!steps[i])return
@@ -53,17 +60,19 @@ export function familyGuide({state,modal,escape,link,load,save,stopAudio,close,n
   const busHere=day===1&&[12,13].includes(scene)||day===3&&scene==='angel-out'
   const pictures=photo==='arrive-b'?['arrive-a','arrive-b']:photo?[photo]:[]
   open(when()+'　帶我走　'+(i+1)+' / '+steps.length,
-   '<div class="walk-head"><span>這一步要找</span>'+btn('list','換起點','walk-skip')+'</div><h3>'+escape(sign)+'</h3>'+
-   '<p id="walk-instruction">'+escape(move)+'</p><div class="checkpoint"><b>怎麼確認走對了</b>'+escape(check)+'</div>'+
-   '<div class="walk-buttons">'+btn('ask','日文問路')+btn('zh','聽中文')+'</div>'+
-   '<div class="walk-fix"><b>找不到或走錯了</b>'+escape(wrong)+'</div>'+
+   '<div class="walk-head"><span>現在做這件事</span>'+btn('list','換起點','walk-skip')+'</div><h3>'+escape(day===3&&key?'照地址去飯店入住':directions[day][i])+'</h3>'+
+   '<p class="checkpoint"><b>看現場招牌</b>'+escape(sign)+'</p>'+
+   '<ol class="mini-steps">'+(day===0&&i===0?['下飛機，跟著「到着 Arrivals」走。','到入境審查處，準備四本護照。','通過後看轉盤螢幕，找 CI100，領齊行李。','全家帶行李過海關，走到公共到達大廳。']:move.match(/[^。！？]+[。！？]?/g)||[move]).map(line=>'<li>'+escape(line)+'</li>').join('')+'</ol>'+
+   '<p><b>走對了會看到</b>'+escape(check)+'</p>'+
+   btn(i===steps.length-1?'done':'go-'+(i+1),i===steps.length-1?'今天走完了':'好了，下一步','cta full')+
+   '<details><summary>我找不到・給站員看日文</summary><p>'+escape(wrong)+'</p>'+btn('ask','出示日文問路','quiet full')+'</details>'+
    (busHere?bus(day):'')+(scene===28?'<button class="quiet full" data-action="refund">打開完整退稅步驟</button>':'')+
    hotelCard(key)+
-   '<div class="walk-buttons">'+(i?btn('go-'+(i-1),'上一步'):'')+btn(i===steps.length-1?'done':'go-'+(i+1),i===steps.length-1?'今天走完了':'確認了，下一步','cta')+'</div>'+
+   '<details><summary>看更多說明與照片</summary><div class="walk-buttons">'+btn('zh','聽中文')+(i?btn('go-'+(i-1),'上一步'):'')+'</div>'+
    (pictures.length?'<div class="walk-photos">'+pictures.map(p=>'<button data-photo="'+p+'"><img src="'+photos[p].file+'" alt="'+escape(photos[p].title)+'">'+escape(photos[p].title)+' · '+escape(photos[p].taken)+'</button>').join('')+'</div><p class="fine">舊照供認地標，點照片可看出處。以現場標示為準。</p>':'')+
    '<button class="quiet full" data-go="'+scene+'">看這一站的詳細操作與語音</button>'+
    '<p class="fine">依你手動確認的進度顯示。地圖虛線只連接地標，請沿人行道及現場指標走。</p>'+
-   '<details><summary>官方圖文與車站資訊 · 需連網</summary>'+sourceIndex[day].map(k=>link(refs[k][1],refs[k][0])).join('')+'</details>')
+   '<details><summary>官方圖文與車站資訊 · 需連網</summary>'+sourceIndex[day].map(k=>link(refs[k][1],refs[k][0])).join('')+'</details></details>')
   const time=document.getElementById('bus-time')
   if(time)time.oninput=()=>document.getElementById('bus-result').textContent=nextBus(day,time.value)
  }
