@@ -1,0 +1,169 @@
+import {busTimes,refs} from './waypoints.js'
+import {trains,defaults,compute,todayJP,laterForLunch} from './timing.js'
+import {icon} from './icons.js'
+const tasks=[
+ ['出發前',['四本護照效期、姓名與機票一致','核對三間飯店的日期、人數、地址及入住期限','存好機票、訂房、保險及求助電話，兩位大人各留一份','確認入境申報方式。用 Visit Japan Web 時，逐人確認能顯示入境 QR 碼','確認兩段新幹線指定席、領票方式及兩段京成購票安排','兩支手機試過離線重開，備妥網路、充電線、日圓與付款卡','孩子各帶一張聯絡卡，練習停在安全處找站員','安排清晨去桃園及晚間返家交通，確認行李放得下']],
+ ['1/16 飛東京',['出門前點齊四人、護照、行李與常用藥','華航報到後核對行李條、四張登機證、登機時間及登機門','出成田海關前清點行李，連上網路','入住後先整理明早車票，再決定晚餐']],
+ ['1/17 進雪國',['確認 JR 票面、取票方式及四人座位','上車前把外套、手套、防滑鞋放在隨手可拿的地方','入住確認兩晚早晚餐、場次及退房接駁']],
+ ['1/18 玩雪',['確認開園、天候、午餐地點和室內集合點','帶防水手套、帽子、替換襪和乾衣、裝濕衣的袋子','回原店還雪具，核對收據、房卡和餐券']],
+ ['1/19 回東京',['床邊、插座、浴室、冰箱及寄物處都檢查過','退房結清，候車前核對回程新幹線','若有寄物，已拍下位置並在離開前取回','回房按每位購物者分開退稅品與收據']],
+ ['1/20 回台灣',['護照、登機資料、退稅品、行李都在身邊','確認空港第2ビル下車，核對華航航廈','有退稅品者已完成海關確認，再交運行李','已確認退款方式、安檢、登機門和登機時間','抵達桃園後全員及每件行李都到齊']]
+]
+const ton='https://www.atre.co.jp/ueno/shop/1956/'
+const airport='https://www.narita-airport.jp/zh-tc/flight/airline-search/cal/'
+const vjw='https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/'
+const btn=(a,title,style='quiet')=>'<button class="'+style+'" data-trip="'+a+'">'+title+'</button>'
+const walk=(i,title)=>'<button class="cta full" data-family="go-'+i+'">'+title+'</button>'
+const jp=t=>'<p class="show-jp" lang="ja">'+t+'</p>'
+const row=(t,label)=>'<li><time>'+t+'</time><span>'+label+'</span></li>'
+const line=(...items)=>'<ol class="rail-time">'+items.map(a=>row(...a)).join('')+'</ol>'
+const guide=(title,text)=>'<details><summary>'+title+'</summary><p>'+text+'</p></details>'
+const food=(link)=>'<p>上野站旁的アトレ上野 EAST 2F「とん久」有兒童餐，官網列 11:00 開始營業。先找 EAST，再問四人座和行李放哪裡。客滿就外帶或買車站便當。</p>'+link(ton,'とん久 · 官方樓層與營業時間')
+const select=(id,label,options,value)=>'<label class="field">'+label+'<select id="'+id+'">'+options.map(([v,l])=>'<option value="'+v+'" '+(value===v?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'
+const time=(id,label,value)=>'<label class="field">'+label+'<input type="time" id="'+id+'" value="'+value+'"></label>'
+const intro=['出門、桃園報到與入境','上野午餐與新幹線','雪具費用與休息時間','接駁、午餐與回東京','退房、午餐與回機場']
+export function companion({state,load,save,modal,link,close,chooseDay}){
+ const checked=new Set(load('packing-1',[]))
+ const settings={}
+ for(const d of [1,3,4]){
+  const v=load('clock-'+d,{})
+  settings[d]=compute(d,v)&& (d!==3||busTimes[3].split(' ').includes(v.start))?v:{...defaults[d]}
+ }
+ const count=n=>tasks[n][1].filter((_,i)=>checked.has(n+'-'+i)).length
+ const progress=n=>count(n)+' / '+tasks[n][1].length
+ function headline(d){
+  if(!defaults[d])return d===0?'06:30 到桃園 · 09:30 起飛':'先問有沒有開園，再租裝備'
+  const s=settings[d],r=compute(d,s)
+  return s.train+' '+['','上野發車','','湯澤發車','京成上野發車'][d]+' · '+(r.room<0?'時間不足':r.leave+' 前離席')
+ }
+ function panel(){
+  const {day:d}=state(),today=todayJP()
+  return '<div id="trip-panel">'+(today>=0&&today!==d?btn('today','切回日本今天 1/'+(16+today),'quiet full'):'')+
+   '<button data-trip="plan" class="daily-plan">'+icon(['plane','train','mountain','bus','plane'][d],23)+'<span><small>'+intro[d]+' · 規劃</small><strong>'+headline(d)+'</strong></span><b>查看</b></button>'+
+   '<div class="trip-pair">'+btn('check',icon('check',17)+(d===0?'行前清單 ':'今日清單 ')+progress(d===0?0:d+1))+btn('rest','孩子累了怎麼辦')+'</div></div>'
+ }
+ function refresh(){
+  const el=document.getElementById('trip-panel')
+  if(el)el.outerHTML=panel()
+ }
+ function open(title,body){
+  modal(title,'<article class="companion">'+body+'</article>')
+ }
+ let navigationDay=0
+ function checklist(n){
+  navigationDay=Math.max(0,n-1)
+  const section=j=>'<section class="task-list"><h3>'+tasks[j][0]+'<span id="count-'+j+'">'+progress(j)+'</span></h3>'+
+   tasks[j][1].map((t,i)=>'<label><input type="checkbox" value="'+j+'-'+i+'" '+(checked.has(j+'-'+i)?'checked':'')+'><span>'+t+'</span></label>').join('')+'</section>'
+  open('四人出門清單','<p class="fine">勾選只留在這台裝置。請把訂單和護照資料留在自己的手機。</p>'+
+   '<div class="check-tabs">'+tasks.map(([t],i)=>btn('check-'+i,i?t.split(' ')[0]:'行前',i===n?'cta':'quiet')).join('')+'</div>'+
+   section(n)+(n===0?link(vjw,'Visit Japan Web 官方入口')+'<button class="quiet full" data-family="em-2">練習孩子求助卡</button>':n===5?'<button class="quiet full" data-action="refund">退稅流程</button>':'')+
+   btn(n===0?'check-1':'date',n===0?'接著看 1/16 出門清單':'查看 1/'+(15+n)+' 路線','cta full'))
+  document.querySelector('.task-list').onchange=e=>{
+   const x=e.target
+   if(x.checked)checked.add(x.value);else checked.delete(x.value)
+   save('packing-1',[...checked])
+   document.getElementById('count-'+n).textContent=progress(n)
+   refresh()
+  }
+ }
+ function rest(){
+  const {day:d,hotels}=state()
+  const [title,body,action]=[
+   ['今晚只要順利入住','出關後先喝水、上廁所，再買四人能一起坐的車票。若晚到，先聯絡飯店確認入住期限。晚餐買回房間吃也可以。',walk(5,'開啟今晚住宿地址')],
+   ['先往飯店休息','到站後先去西口案內所，不用逛街。若客滿，全家一起等下一班。太晚就請案內所聯絡飯店，確認接送和晚餐。',walk(5,'從越後湯澤站西口開始')],
+   ['先回室內換乾衣','一位大人帶孩子回暖、換乾襪，另一位確認租借品和歸還期限。雪場沒開就問櫃台室內活動和午餐，下午有體力再決定。',jp('子どもが疲れました。室内で休める場所はありますか？')],
+   ['今天可以只去飯店','上野有寄物先取回。'+(hotels.stay19.hours?'從上野 G16 往淺草方向坐兩站，在田原町 G18 下。跳過雷門和阿美橫町。若在淺草 G19，往渋谷方向一站到 G18。':'先給站員看今晚地址，確認最省力的走法。'),walk(hotels.stay19.hours?8:7,'開啟今晚住宿地址')],
+   ['先到機場再吃飯','放棄市區購物，找京成上野櫃台。若停駛或時間緊，出示航班請站員確認現在可到 T2 的路線。盡快告知華航。',jp('17時45分発のCI105便です。成田空港第2ターミナルに一番早く着く方法を教えてください。')+walk(1,'從京成上野開始')]
+  ][d]
+  open('1/'+(16+d)+' · 放慢腳步','<h3>'+title+'</h3><p>'+body+'</p>'+action+
+   '<p class="fine">先找室內座位，一位大人陪孩子，一位看下一段路。以下日文可以直接出示。</p>'+jp('近くにトイレと、座って休める場所はありますか？')+
+   '<button data-family="help" class="quiet full">走散、身體不舒服或需要協助</button>')
+ }
+ function outbound(){
+  return line(['06:30','建議抵達桃園。先看 CI100 航廈與報到櫃台。'],['報到後','領齊登機證、核對行李條，過安檢與出境。先找到登機門，再輪流買早餐、上廁所。'],['09:30','桃園起飛。登機時間看登機證。'],['13:30','預計到成田 T2。日本快一小時，接下來都看日本時間。'])+
+   '<p>先辦入境、領行李、過海關。若使用 Visit Japan Web，核對目前顯示的家人。手機打不開就請現場人員協助。</p>'+walk(0,'我已下飛機，帶我去入境')+
+   '<h3>出關後再選 Skyliner</h3><p>以下是週六班次舉例，從「空港第2ビル」上車。留時間找電梯、換票和上廁所，不用趕第一班。</p>'+
+   line(['15:02','40 號，15:43 到京成上野'],['15:42','44 號，16:23 到京成上野'],['16:22','148 號，17:09 到京成上野'])+
+   '<p>入境延誤就到京成窗口問下一班。有預約先出示票券，請站員確認能否調整。</p>'+link(refs[2][1],'京成完整時刻表')+
+   '<h3>放好行李再吃飯</h3><p>牛角上野店近期有休業公告，1/16 營業未確認。先確認再走過去。</p>'+food(link)+link(vjw,'官方入境申報說明')
+ }
+ function snow(){
+  open('1/18 · 只玩雪，不滑雪','<p class="caution">飯店曾公告因積雪不足延後開園。先向櫃台確認今天開放的項目，再付租金。</p>'+
+   line(['早餐後','先問午餐地點、室內集合處，確認住客優惠。'],['09:30','預計開園。先玩一小段，約好回室內喝水和換乾手套。'],['中午','吃飯、休息。下午看孩子體力再決定。'],['15:45','建議結束玩雪，整隊、更衣、清點雪盆。'],['16:30','租借店公告最晚歸還時間。'])+
+   '<h3>四人一天要多少日圓？</h3><p>住客出示 Smart Check-in 個人頁。雪衣含長靴每套 ¥3,500，Big 雪盆每個 ¥800，四人入場 ¥3,600。</p>'+
+   '<div class="check-columns">'+select('sets','租幾套',[0,1,2,3,4].map(i=>[i,i+' 套']),4)+select('sleds','租幾個雪盆',[0,1,2,3,4].map(i=>[i,i+' 個']),2)+'</div><output id="snow-price" class="summary" aria-live="polite"></output><p>只租長靴每雙 ¥1,000，單租雪衣 ¥3,000。試算只含入場、整套和雪盆。手套、帽子自備。</p>'+
+   walk(0,'從飯店櫃台開始')+link(refs[5][1],'住客租金與歸還時間')+link('https://angel-g.co.jp/event/winter/','開園公告與門票'))
+  const price=()=>document.getElementById('snow-price').textContent='預估合計 ¥'+(3600+3500*document.querySelector('#sets').value+800*document.querySelector('#sleds').value).toLocaleString('en-US')
+  document.querySelector('.check-columns').onchange=price
+  price()
+ }
+ function result(d,s){
+  const r=compute(d,s)
+  if(!r)return '<p class="caution">請填完整時間。</p>'
+  const {room,seat,leave,row:service,bus,airport:gap}=r
+  const ample=room>=90
+  const advice=d===4&&room<90?'市區用餐時間不足。先去京成上野，若趕不上就立刻找站員，到機場再吃。':room<0?'這樣接不上，請先找站員確認替代班次。':room<45?'先找閘口，買便當或等抵達再吃。':!ample?'不足 90 分鐘。若有排隊就改外帶，或先確認較晚的班次。':'能留 90 分鐘吃飯，另有 '+(room-90)+' 分鐘可排隊或休息。'
+  const alternative=ample?null:laterForLunch(d,s)
+  const warning=d===4&&(gap===null||gap<210)
+  let more=''
+  if(d===1&&service)more='<p>表定 '+service[1]+' 到越後湯澤。留 30 分鐘出站、走到西口案內所及排隊。'+(bus.length?'先看 '+bus.join('，備選 ')+' 的接駁。':'請向飯店確認可用接駁。')+'</p>'
+  if(d===4&&service)more='<p class="'+(warning?'caution':'')+'">'+service[1]+' 到空港第2ビル站，距 17:45 起飛 '+gap+' 分鐘，還要從 B1 到 3F。'+(warning?'少於建議的 3 小時 30 分，能提早就提早。':'先處理海關確認和報到。')+'</p>'
+  if(alternative)more+=btn('later','試算 '+alternative[0]+' 發車，保留 90 分鐘午餐','quiet full')+'<p class="fine">已持票請先詢問站員。試算不會改票。</p>'
+  if(!service)more+='<p class="caution">自填時間只用來倒推，請另查是否開行、到站時間及後續轉乘。</p>'
+  return '<div class="summary '+(!ample?'tight':'')+'"><strong>'+(room<0?'少了 '+(-room)+' 分鐘':'可用 '+room+' 分鐘')+'</strong>'+advice+'</div>'+
+   (room>=0?line([seat,'預計可開始找位或用餐'],[leave,'最晚離席，帶齊行李去搭車'],[s.train,(service?(d===4?'Skyliner ':'')+service[2]:'自行輸入')+' 發車']):'')+more+
+   (service&&d!==4?link('https://timetables.jreast.co.jp/2612/train/'+service[3]+'.html','JR 核對這班車的停靠站'):'')
+ }
+ function planner(d){
+  const s=settings[d],bus=d===3
+  const options=trains[d].map(([t,a,n])=>[t,t+' 發 · '+a+' 到　'+n])
+  const standard=options.some(([t])=>t===s.train)
+  const note=d===1?'10:30 開始退房，先找到 JR 新幹線入口。11:00 能入座才開始算，預留 40 分鐘找電梯、領票和上車。若訂 12:46，建議先領票。':bus?'11:00 前退房，先排 11:30。滿座改 11:45，之後要等到 12:45。估車程 20 分、步行找店 15 分，另留 30 分進站。大雪再多留時間。':'CI105 預計 17:45 起飛。建議 14:15 前到機場車站。建議 10:15 退房，預留 45 分鐘從住宿到上野、35 分鐘轉京成及取票。若改住宿請自行加留車程。'
+  const info=d===1?food(link)+walk(0,'從飯店走到 JR 上野')+link(refs[4][1],'飯店接駁時刻表'):bus?
+   '<h3>車站先吃，回東京再看體力</h3><p>西口進站後先找新幹線閘口。留在閘外，往 CoCoLo 湯沢・がんぎどおり找「越後十日町 小嶋屋」。先問候位時間，太久就買便當。</p>'+
+   jp('大人二人と小学生二人です。荷物があります。何分くらい待ちますか？')+
+   '<p>抵達上野後，行李沒地方放就先去飯店。若寄在上野，離開前要回原處取件。體力只夠一站就選雷門，阿美橫町可以略過。</p>'+
+   walk(0,'從飯店接駁開始')+link(refs[4][1],'飯店冬季接駁表')+link('https://jenic.jp/cocolo/shop/detail.php?id=779&sc_name=yuzawa&shop_category_id=5','CoCoLo 湯沢 · 小嶋屋'):
+   '<p class="caution">趕時間就到機場吃。核對「空港第2ビル」，從 B1 上 T2 主樓 3F。需退稅時，交運行李前先辦海關確認。</p>'+walk(0,'從退房開始帶路')+
+   '<button class="quiet full" data-action="refund">打開退稅流程</button>'+link(refs[2][1],'京成平日時刻表')+link(airport,'成田機場 · 華航航廈')+btn('home','抵達桃園後','quiet full')
+  open('1/'+(16+d)+' · '+intro[d],'<p>'+note+'</p><p class="fine">日本時間 · 試算用，未連接訂票或即時車況。更改只存這台裝置。</p>'+
+   '<div id="clock-controls">'+(bus?select('start','飯店接駁發車時間',busTimes[3].split(' ').map(t=>[t,t]),s.start):time('start',d===1?'到上野餐廳的時間':'從飯店出發',s.start))+
+   select('train',d===4?'京成上野發車 · 到成田 T2':d===1?'上野發車 · 到越後湯澤':'越後湯澤發車 · 到上野',[...options,['own','依票面輸入其他班次']],standard?s.train:'own')+
+   '<div id="manual" '+(standard?'hidden':'')+'>'+time('custom','票面發車時間',standard?'':s.train)+'</div></div>'+
+   '<div id="budget" aria-live="polite">'+result(d,s)+'</div>'+btn('reset','恢復建議時間','reset-plan')+
+   guide('誤點或趕不上怎麼辦','先到窗口出示原票，說明有兩位小學生，請站員確認可搭車次、座位和改票費用。別分開搭。<br><span lang="ja">この列車に間に合いません。家族四人で乗れる次の列車と、変更方法を教えてください。</span>')+
+   info+btn('rest','孩子累了，直接休息','quiet full'))
+  const el=id=>document.getElementById(id)
+  el('clock-controls').oninput=()=>{
+   const own=el('train').value==='own'
+   el('manual').hidden=!own
+   const next={start:el('start').value,train:own?el('custom').value:el('train').value}
+   el('budget').innerHTML=result(d,next)
+   if(!compute(d,next))return
+   settings[d]=next
+   save('clock-'+d,next)
+   refresh()
+  }
+ }
+ function home(){
+  open('回到桃園 · 台灣時間',line(['20:55','CI105 預計抵達。先跟入境指標走，接機時間另外留領行李的空檔。'],['入境後','對照 CI105 轉盤，按行李條逐件核對。缺件或破損先向行李服務櫃台登記。'],['出關後','找有編號的接人點，再通知接送車。上車及下車各點一次四人、護照和行李。'])+btn('check-5','最後清點','cta full'))
+ }
+ function run(a){
+  const d=state().day
+  if(a==='today'){close();return chooseDay(todayJP()>=0?todayJP():d)}
+  if(a==='rest')return rest()
+  if(a==='home')return home()
+  if(a==='date'){close();chooseDay(navigationDay);return}
+  if(a==='check')return checklist(d?d+1:0)
+  if(a.startsWith('check-'))return checklist(+a.slice(6))
+  if(a==='later'){
+   const alt=laterForLunch(d,settings[d])
+   if(alt){settings[d]={...settings[d],train:alt[0]};save('clock-'+d,settings[d]);refresh()}
+  }
+  if(a==='reset'){settings[d]={...defaults[d]};save('clock-'+d,settings[d]);refresh()}
+  if(d===0)return open('1/16 · 從桃園出發',outbound())
+  if(d===2)return snow()
+  return planner(d)
+ }
+ return {panel,run,headline,refresh}
+}

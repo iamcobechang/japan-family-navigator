@@ -11,7 +11,7 @@ export function refundGuide(link){
  <p>若兩位大人各用自己的護照購物，分別整理各自商品與單據，兩人都要辦理。把需要查驗的商品放在方便取出的位置。</p>
  <h3>③ 成田海關｜兩種方式擇一</h3>
  <p><b>現場機台</b>　找海關 TAX REFUND 免稅手續機，選語言，依畫面讀取購物者護照，等候結果。領日圓的現金退款機在下一階段才用。</p>
- <p><b>手機</b>　在 T2 主樓 3F 安檢前指定區連接海關專用 Wi-Fi，開啟 Visit Japan Web 的免稅出境手續。連線失敗改用現場機台。</p>
+ <p><b>手機</b>　先在 Visit Japan Web 登錄入境許可章資訊，再於 T2 主樓 3F 安檢前指定區連接海關專用 Wi-Fi，開啟 Visit Japan Web 的免稅出境手續。連線失敗改用現場機台。</p>
  <div class="field-note">網路　Customs_WiFi_For_TaxRefund<br>密碼　jcustoms</div>
  ${link('https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/','Visit Japan Web · 需連網')}
  <button class="quiet" data-sound="28">播放日文 · 託運前辦理確認</button>

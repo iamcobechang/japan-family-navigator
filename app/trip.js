@@ -3,7 +3,7 @@ export const places = {
   tawara:{name:'田原町站',coord:[139.79075,35.70995],icon:'train',detail:'銀座線 G18',area:'ASAKUSA'},
   nrt: {name:'成田機場 T2', coord:[140.3872,35.7731], icon:'plane', detail:'第 2 航廈', area:'NARITA'},
   keisei:{name:'京成上野', coord:[139.77385,35.71115], icon:'train', detail:'京成電鐵', area:'UENO'},
-  gyu:{name:'牛角上野店', coord:[139.7751904,35.7106765], icon:'meal', detail:'晚餐候選 · 小埜ビル 2F', area:'UENO'},
+  gyu:{name:'牛角上野店', coord:[139.7751904,35.7106765], icon:'meal', detail:'近期休業 · 先確認再前往', area:'UENO'},
   ueno:{name:'JR 上野', coord:[139.7778,35.7141], icon:'train', detail:'上越新幹線', area:'UENO'},
   train:{name:'上越新幹線車內', icon:'train', detail:'移動中・依票面座位', area:'JŌETSU'},
   yuzawa:{name:'越後湯澤站', coord:[138.8092,36.9359], icon:'train', detail:'JR・CoCoLo', area:'ECHIGO-YUZAWA'},
@@ -35,7 +35,7 @@ export const days=[
  {date:'1/16',weekday:'六',title:'成田 → 上野',sub:'CI100 抵達・Skyliner 進東京',photo:'arrive-b',stages:[1,2,3,4,5,'stay16',6],stops:['nrt','keisei','stay16','gyu'],legs:[['skyliner',true],['walk','keisei','stay16'],['walk','stay16','gyu']],lead:'CI100 09:30 桃園起飛，預定 13:30 抵達成田。抵達時間為日本時間。'},
  {date:'1/17',weekday:'日',title:'上野 → 越後湯澤',sub:'上越新幹線・西口接駁',photo:'west-exit',stages:[7,8,9,10,11,12,13,'angel-in'],stops:['stay16','ueno','yuzawa','shuttle','hotel'],legs:[['walk','stay16','ueno'],['joetsu',false],['walk','yuzawa','shuttle'],['bus','shuttle','hotel']],lead:'從東京第一晚住宿出發。帶孩子與行李走上野站電梯，抵達湯澤後到西口案內所候車。'},
  {date:'1/18',weekday:'一',title:'越後中里玩雪日',sub:'天使飯店・雪具・ゆきゆきランド',photo:null,stages:[14,15,16,17,18,19],stops:['hotel'],legs:[],lead:'今天在天使飯店館區活動。園區、租借與用餐的確切入口，請由各場景進入官方圖文。'},
- {date:'1/19',weekday:'二',title:'湯澤 → 東京下町',sub:'CoCoLo・淺草・阿美橫町',photo:'kaminarimon',stages:['angel-out',20,21,22,23,24,25,'stay19'],stops:['hotel','shuttle','yuzawa','ueno','metro','asakusa','temple','ame','tawara','stay19'],legs:[['bus','hotel','shuttle'],['walk','shuttle','yuzawa'],['joetsu',true],['walk','ueno','metro'],['ginza',false],['walk','asakusa','temple'],['walk','temple','asakusa'],['ginza',true],['walk','metro','ame'],['walk','ame','metro'],['toTawara',false],['walk','tawara','stay19']],lead:'早上退房搭接駁回站，回東京後由上野搭銀座線往返淺草，最後到第二間東京住宿。'},
+ {date:'1/19',weekday:'二',title:'湯澤 → 東京下町',sub:'CoCoLo・淺草・阿美橫町',photo:'kaminarimon',stages:['angel-out',20,21,22,23,24,25,'stay19'],stops:['hotel','shuttle','yuzawa','ueno','metro','asakusa','temple','ame','tawara','stay19'],legs:[['bus','hotel','shuttle'],['walk','shuttle','yuzawa'],['joetsu',true],['walk','ueno','metro'],['ginza',false],['walk','asakusa','temple'],['walk','temple','asakusa'],['ginza',true],['walk','metro','ame'],['walk','ame','metro'],['toTawara',false],['walk','tawara','stay19']],lead:'早上退房搭接駁回站，抵達上野先安頓行李。體力夠再走淺草、阿美橫町，累了就直接去住宿。'},
  {date:'1/20',weekday:'三',title:'田原町 → 上野 → 成田',sub:'Skyliner・海關確認・CI105',photo:'keisei-ueno',stages:[26,27,28,29,30,31,32],stops:['stay19','tawara','metro','keisei','nrt'],legs:[['walk','stay19','tawara'],['toTawara',true],['walk','metro','keisei'],['skyliner',false]],lead:'CI105 預定 17:45 成田起飛，20:55 抵達桃園。若有免稅商品，交運行李前先完成海關確認。'}
 ]
 export function stopsFor(d,hotels){

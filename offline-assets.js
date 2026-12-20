@@ -1,5 +1,7 @@
-self.TRIP_RELEASE="9c3a5dbb09943625";
+self.TRIP_RELEASE="79a8fc3ae32f7735";
 self.TRIP_ASSETS=[
+  "app/companion.css",
+  "app/companion.js",
   "app/family.js",
   "app/icons.js",
   "app/live.js",
@@ -9,6 +11,7 @@ self.TRIP_ASSETS=[
   "app/refund.js",
   "app/style.css",
   "app/terminal.js",
+  "app/timing.js",
   "app/trip.js",
   "app/waypoints.js",
   "assets/audio/1.mp3",
