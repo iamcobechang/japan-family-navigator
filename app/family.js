@@ -65,6 +65,7 @@ export function familyGuide({trip,state,modal,escape,link,load,save,stopAudio,cl
   open(when()+'　帶我走　'+(i+1)+' / '+steps.length,
    '<div class="walk-head"><span>現在做這件事</span>'+btn('list','換起點','walk-skip')+'</div><h3>'+escape(day===3&&key?'照地址去飯店入住':directions[day][i])+'</h3>'+
    (i===0||day===3&&i===1||day===1&&i===6||day===4&&i===1?'<button class="quiet full" data-trip="plan">時間表 · '+trip.headline(day)+'</button>':'')+
+   ([6,7,8,18,20,26].includes(scene)?'<button class="quiet full" data-trip="meal">餐廳評價、價格與點餐日文</button>':'')+
    '<p class="checkpoint"><b>看現場招牌</b>'+escape(sign)+'</p>'+
    '<ol class="mini-steps">'+(day===0&&i===0?['下飛機，跟著「到着 Arrivals」走。','到入境審查處，準備四本護照。','通過後看轉盤螢幕，找 CI100，領齊行李。','全家帶行李過海關，走到公共到達大廳。']:move.match(/[^。！？]+[。！？]?/g)||[move]).map(line=>'<li>'+escape(line)+'</li>').join('')+'</ol>'+
    '<p><b>走對了會看到</b>'+escape(check)+'</p>'+

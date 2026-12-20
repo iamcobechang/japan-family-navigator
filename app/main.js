@@ -133,7 +133,7 @@ function scenePane(){
 function toolsPane(){
  const item=(a,ico,name,note)=>button(a,'<span class="stop-icon">'+icon(ico)+'</span><span><strong>'+name+'</strong><small>'+escape(note)+'</small></span><span class="end">'+icon('next',16)+'</span>','tool-link')
  return '<p class="eyebrow">2027 · 01.16 — 01.20</p><h2>旅途工具</h2>'+
- item('plan','train','今日時間與備案','轉車、午餐、玩雪和回程安排')+item('check','check','行前與每日清單','兩位大人分別準備，可在本機勾選')+item('rest','bed','孩子累了怎麼辦','減少步行、提早休息或先回飯店')+item('live','photo','沿途直播與天氣','依日期查看公開鏡頭、天氣與交通資訊')+
+ item('meal','meal','餐廳評價與價格','依所選日期查看用餐建議、候位和外帶')+item('jr','train','JR 購票與班次','去回程用餐時間、接駁與訂票入口')+item('plan','train','今日時間與備案','轉車、午餐、玩雪和回程安排')+item('check','check','行前與每日清單','兩位大人分別準備，可在本機勾選')+item('rest','bed','孩子累了怎麼辦','減少步行、提早休息或先回飯店')+item('live','photo','沿途直播與天氣','依日期查看公開鏡頭、天氣與交通資訊')+
  item('refund','bag','日本退稅新制','購物登記、海關確認與退款 · 離線可讀')+
  item('hotel-stay16','bed','1/16 東京住宿',hotels.stay16?.name||'第一晚・尚待設定')+item('hotel-stay19','bed','1/19 東京住宿',hotels.stay19?.name||'最後一晚・尚待設定')+
  item('offline','offline','離線資料',offlineReady?'已保存地圖、實景與日文音檔':'檢查下載狀態')+item('camera','camera','現場拍照對照','車票、售票機、菜單或站內指標')+item('phrases','sound','日文語音','依今天的場景播放或複製')+item('overview','route','五天路線總覽','顯示全部地標與交通路段')+item('credits','layers','地圖與授權','底圖、衛星影像、鐵路與地形資料')
@@ -150,7 +150,7 @@ async function speak(id=sceneId){const s=docs.get(String(id));stopAudio();audio=
  try{await audio.play();notify(rate<1?'正在慢速播放日文。':'正在播放日文。')}catch{if(window.speechSynthesis){const utter=new SpeechSynthesisUtterance(s.jp);utter.lang='ja-JP';utter.rate=rate;utter.onerror=()=>notify('此裝置目前無法播放，可直接出示日文文字。');speechSynthesis.speak(utter)}else notify('無法播放，請出示或複製日文。')}}
 async function copy(t){try{await navigator.clipboard.writeText(t);notify('已複製。')}catch{modal('長按複製','<p class="tool-copy">'+escape(t)+'</p>')}}
 function camera(){const s=getScene();modal('現場拍照對照','<p class="tool-copy">目前場景：'+escape(sceneTitle(s))+'。對照「'+escape(s.sign)+'」與操作步驟。</p><label class="field">拍照或從相簿選圖<input id="camera-file" type="file" accept="image/*" capture="environment"></label><img id="local-photo" class="helper-photo" alt="本機選取的照片" hidden><p id="camera-status" class="fine">照片留在本機。若需要文字辨識，可自行將照片附到 ChatGPT，請先遮蔽護照及付款資料。</p><div class="row-actions">'+button('prompt','複製辨識問題')+link('https://chatgpt.com/','開啟 ChatGPT')+'</div><p class="warn">'+escape(s.recovery)+'</p>');$('camera-file').onchange=e=>{const file=e.target.files[0];if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null}const img=$('local-photo');img.hidden=true;if(!file)return;if(!file.type.startsWith('image/')){$('camera-status').textContent='請選取圖片。';return}objectURL=URL.createObjectURL(file);img.onload=()=>{img.hidden=false;$('camera-status').textContent='照片已在本機開啟，可比對現場標誌。'};img.onerror=()=>{$('camera-status').textContent='這個圖片格式無法顯示，可改選 JPEG 或 PNG。'};img.src=objectURL}}
-function offline(){modal('離線資料','<p class="tool-copy">'+(offlineReady?'離線包已儲存在這個瀏覽器。可關閉網路後重新開啟此網址。':'第一次需連網下載。請等此處顯示「離線包就緒」再關閉網路。')+'</p><p>兩位大人各用自己的手機開啟，若要加到 iPhone 主畫面，請從主畫面再開一次。等顯示就緒，開飛航模式重開，試點每日時間表及求助卡，再恢復連線。瀏覽器清除資料後須重新下載。</p><p class="fine">已納入家庭時間表、行前與每日清單、五天逐步帶路、日文求助卡、接駁時刻、20 張隨身指引、32 個實景場景、15 張照片、60 段日文語音、區域衛星圖與地形。成田 T2 樓層動線可離線查看。官方原站、精細連網圖磚及外部導航需要連線。</p>'+button('retry-offline','檢查離線包','quiet full'))}
+function offline(){modal('離線資料','<p class="tool-copy">'+(offlineReady?'離線包已儲存在這個瀏覽器。可關閉網路後重新開啟此網址。':'第一次需連網下載。請等此處顯示「離線包就緒」再關閉網路。')+'</p><p>兩位大人各用自己的手機開啟，若要加到 iPhone 主畫面，請從主畫面再開一次。等顯示就緒，開飛航模式重開，試點每日時間表及求助卡，再恢復連線。瀏覽器清除資料後須重新下載。</p><p class="fine">已納入餐廳比較、JR 班次、家庭時間表、行前與每日清單、五天逐步帶路、日文求助卡、接駁時刻、20 張隨身指引、32 個實景場景、15 張照片、60 段日文語音、區域衛星圖與地形。成田 T2 樓層動線可離線查看。官方原站、精細連網圖磚及外部導航需要連線。</p>'+button('retry-offline','檢查離線包','quiet full'))}
 function phrases(){modal('今日可播放的日文','<label class="field">播放速度<select id="rate"><option value="1">正常</option><option value="0.75">慢速</option></select></label><div class="panel-list">'+current().stages.map(id=>{const s=docs.get(String(id));return '<button data-sound="'+s.id+'">'+icon('sound',18)+'<span><strong>'+escape(sceneTitle(s))+'</strong><br><span lang="ja">'+escape(s.jp)+'</span></span></button>'}).join('')+phraseButtons(current().stages)+'</div>');$('rate').value=String(rate);$('rate').onchange=e=>{rate=Number(e.target.value);save('rate',rate);if(audio)audio.playbackRate=rate}}
 function credits(){modal('圖資與授權',mapSources.map(x=>link(x.url,x.name,x.source)+'<p class="fine">'+escape(x.note)+'</p>').join('')+link('https://open-jtalk.sp.nitech.ac.jp/','日文語音・Open JTalk','HTS Voice “NIT ATR503 M001” · Nagoya Institute of Technology / Tokyo Institute of Technology · CC BY 3.0')+link('https://creativecommons.org/licenses/by/3.0/','語音授權')+'<p class="fine">每張實拍的作者、拍攝日期、授權及原始頁面位於「放大與出處」。</p>')}
 async function prepare(){
@@ -169,7 +169,7 @@ function action(a){
  const s=getScene(),seq=current().stages,i=seq.indexOf(sceneId)
  if(a.startsWith('hotel-'))return hotelForm(a.slice(6))
  switch(a){
- case 'plan':case 'check':case 'rest':return trip.run(a)
+ case 'meal':case 'jr':case 'plan':case 'check':case 'rest':return trip.run(a)
  case 'overview':close();setExpanded(false);map.fit(true);$('map-summary').textContent='五天全程';notify('已顯示五天路線。點選地標可開啟場景。');break
  case 'scene-index':modal(current().date+' 操作場景',sceneList(seq.map(i=>docs.get(String(i)))));break
  case 'prev':if(i>0)navigate(seq[i-1]);break

@@ -13,3 +13,19 @@
 .mini-steps{padding-left:1.4em}.mini-steps li{margin:6px 0}.mini-steps li::marker{font-weight:700;color:var(--teal)}
 @media(max-width:365px){.daily-plan svg,.trip-pair svg{display:none}.daily-plan{padding:9px;gap:5px}.daily-plan strong{font-size:15px}.companion select{padding-left:4px}.dialog-head h2{font-size:16px}}
 @media(max-width:720px) and (orientation:portrait){body[data-map-height] .sheet.collapsed{height:auto}.sheet.collapsed .height-picker{display:none}.height-picker{min-height:40px}.sheet nav#days{flex-shrink:0}}
+.meal-links{margin-bottom:7px}.meal-links .quiet{background:#fff6e7;border-color:#e4d2b4;color:#743c15}
+.picked-place{color:var(--teal);font-size:14px;font-weight:650;margin:7px 0;overflow-wrap:anywhere}
+.meal-heading,.meal-tag,.rail-choice>div{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.meal-heading strong{font-size:1.2rem}.meal-place{scroll-margin-top:70px;border-top:1px solid #cedcd1;margin-top:18px;padding-top:16px}
+.meal-tag{font-size:.9rem}.meal-tag b{color:#724415;background:#fff1d7;padding:4px 9px;border-radius:5px}
+.meal-place a{color:#095e53;text-underline-offset:3px}
+.meal-place h3{color:var(--forest);font-size:1.25rem;margin:9px 0 4px}
+.meal-place .meal-price{border-left:3px solid #a1bcab;padding:5px 10px;background:#f0f5ef}
+.meal-place .meal-location,.meal-limit{font-size:.95rem;margin:4px 0 10px;font-weight:650;color:#216055}
+.rail-choice{border:1px solid var(--line);padding:10px 12px;margin:8px 0;border-radius:10px;font-variant-numeric:tabular-nums}
+.rail-choice.current{background:#eaf4ea;border-color:#91bba7}
+.rail-choice>strong{color:#0c6454;display:block;font-size:.925rem}
+.rail-choice p{margin:4px 0;font-size:15px}.rail-choice button{font-size:14px;width:100%;margin-top:4px}
+#meal-params input{width:100%;height:46px;min-width:0;color:var(--ink)}
+#meal-params label{align-content:end}.meal-ask .show-jp{font-size:1.15rem}
+@media(max-width:365px){.meal-links .quiet{font-size:14px}.meal-place h3{font-size:1.1rem}}
