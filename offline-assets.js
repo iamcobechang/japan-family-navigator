@@ -1,4 +1,4 @@
-self.TRIP_RELEASE="fdd69f5a9a4e66fa";
+self.TRIP_RELEASE="de7d8cbf4b98321a";
 self.TRIP_ASSETS=[
   "app/companion.css",
   "app/companion.js",

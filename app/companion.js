@@ -28,7 +28,7 @@ export function companion({state,load,save,modal,link,close,chooseDay}){
  const checked=new Set(load('packing-1',[]))
  const settings={}
  for(const d of [1,3,4]){
-  const v=load('clock-'+d,{})
+  const v=load((d===1?'ticket-clock-':'clock-')+d,{})
   settings[d]=compute(d,v)&& (d!==3||busTimes[3].split(' ').includes(v.start))?v:{...defaults[d]}
  }
  const count=n=>tasks[n][1].filter((_,i)=>checked.has(n+'-'+i)).length
@@ -44,6 +44,7 @@ export function companion({state,load,save,modal,link,close,chooseDay}){
   return '<div id="trip-panel">'+(today>=0&&today!==d?btn('today','切回日本今天 1/'+(16+today),'quiet full'):'')+
    '<button data-trip="plan" class="daily-plan">'+icon(['plane','train','mountain','bus','plane'][d],23)+'<span><small>'+intro[d]+' · 規劃</small><strong>'+headline(d)+'</strong></span><b>查看</b></button>'+
    '<div class="trip-pair meal-links">'+btn('meal',icon('meal',17)+labels[d])+btn('jr',icon('train',17)+'JR 購票與班次')+'</div>'+
+   ([0,1,3].includes(d)?btn(d===3?'ticket3':'ticket1',icon('train',17)+(d===3?' 1/19 回程 · ':' 1/17 去程 · ')+(load('jr-issued-'+(d===3?3:1),false)?'已取票 ✓':d===3?'核對預約與取票':'JR 取票指南與 QR'),'quiet full'):'')+
    (choice?'<p class="picked-place">當天首選 · '+choice.name+'</p>':'')+
    '<div class="trip-pair">'+btn('check',icon('check',17)+(d===0?'行前清單 ':'今日清單 ')+progress(d===0?0:d+1))+btn('rest','孩子累了怎麼辦')+'</div></div>'
  }
@@ -123,7 +124,7 @@ export function companion({state,load,save,modal,link,close,chooseDay}){
   const s=settings[d],bus=d===3
   const options=trains[d].map(([t,a,n])=>[t,t+' 發 · '+a+' 到　'+n])
   const standard=options.some(([t])=>t===s.train)
-  const note=d===1?'10:30 開始退房，預計 11:00 到上野。用餐抓 60 分鐘，進站抓 40 分鐘。若搭 12:46，先領票，12:06 前離席。':bus?'11:00 前退房，先排 11:30。滿座改 11:45，之後要等到 12:45。估車程 20 分、步行找店 15 分，另留 30 分進站。大雪再多留時間。':'CI105 預計 17:45 起飛。建議 14:15 前到機場車站。建議 10:15 退房，預留 45 分鐘從住宿到上野、35 分鐘轉京成及取票。若改住宿請自行加留車程。'
+  const note=d===1?'10:30 開始退房，預計 11:00 到上野。用餐抓 60 分鐘，進站抓 40 分鐘。已訂 13:22，先取票。切換時間僅供試算，不會改票。':bus?'11:00 前退房，先排 11:30。滿座改 11:45，之後要等到 12:45。估車程 20 分、步行找店 15 分，另留 30 分進站。大雪再多留時間。':'CI105 預計 17:45 起飛。建議 14:15 前到機場車站。建議 10:15 退房，預留 45 分鐘從住宿到上野、35 分鐘轉京成及取票。若改住宿請自行加留車程。'
   const info=d===1?walk(0,'從飯店走到 JR 上野')+link(refs[4][1],'飯店接駁時刻表'):bus?
    '<h3>車站先吃，回東京再看體力</h3><p>西口進站後先找新幹線閘口。留在閘外，往 CoCoLo 湯沢・がんぎどおり看 14 號魚沼の畑與 13 號小嶋屋。先問候位時間，太久就買便當。</p>'+
    jp('大人二人と小学生二人です。荷物があります。何分くらい待ちますか？')+
@@ -148,7 +149,7 @@ export function companion({state,load,save,modal,link,close,chooseDay}){
    if(!compute(d,next))return
    delete inputs[d]
    settings[d]=next
-   save('clock-'+d,next)
+   save((d===1?'ticket-clock-':'clock-')+d,next)
    refresh()
   }
  }
@@ -167,7 +168,52 @@ export function companion({state,load,save,modal,link,close,chooseDay}){
    if(arrival&&Number.isInteger(wait)&&wait>=0&&wait<=180)inputs[d]={arrival,wait}
   }
  }
+ function pickup(n){
+  const back=n===3,key='jr-image-'+n,photo=load(key,''),done=load('jr-issued-'+n,false)
+  open('JR 紙票取票',`
+   <div class="trip-pair">${btn('ticket1','1/17 去程',back?'quiet':'primary')}${btn('ticket3','1/19 回程',back?'primary':'quiet')}</div>
+   <section class="meal-place">
+   <h3>${back?'越後湯澤 → 上野':'上野 → 越後湯澤'}</h3>
+   <strong>${back?'預計 Tanigawa 76 · 14:31 → 15:38':'已預約 Toki 77 · 13:22 → 14:33'}</strong>
+   <p>大人 2 人、兒童 2 人 · ${done?'本機已勾選取票完成':back?'尚未核對訂單。選 14:20 出發搜尋，選普通指定席。':'待取票 · 1/16 到 JR 上野可先領，最晚安排 1/17 午餐前處理。'}</p>
+   ${back?'<p>先在 JR 訂單核對 1/19 日期、方向、四人與車次。若已領回程票就帶好紙票，否則提早到站先取票再用餐。</p>':'<p>找 JR 上野站，別走到京成上野。午餐建議 12:15 結束，12:42 前離席，跟著「新幹線」標示走，核對月台看板。</p>'}
+   ${link('https://www.eki-net.com/zh-CHT/jreast-train-reservation/Top/Index','開啟 JR 官網 → 確認／取消預約 → 查看詳細')}
+   <h3>取票碼 · ${back?'回程':'去程'}</h3>
+   <p>只在私人手機使用。截圖只存此瀏覽器，未加密、不上傳。請保留相簿原圖，領票後可移除。</p>
+   <label class="field">${photo?'更換':'加入'}此段 QR 截圖<input id="jr-file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+   <p id="jr-msg" role="status"></p>
+   ${photo?'<details><summary>顯示取票截圖</summary><img id="jr-img" style="width:100%" alt="私人取票截圖"></details>'+btn('erase'+n,'移除本機截圖','quiet full'):''}
+   </section>
+   <h3>在指定席券売機取票</h3>
+   <ol><li>選取票，再選 JR-EAST Train Reservation。開啟這段訂單的取票專用 QR，對準讀取區。</li><li>掃不到時改用取票代碼，或帶購票信用卡到 JR 窗口。取票碼不能直接過閘。</li><li>核對螢幕的日期、起訖站與人數。取齊四人的乘車券和特急券（可能合併印製），去回程分開收。只在票面看到 1/19 才算已領回程。</li></ol>
+   <p lang="ja">予約した新幹線のきっぷを受け取りたいです。大人２人、子ども２人です。</p>
+   ${btn('issued'+n,done?'已取票 ✓ · 取消勾選':'我已領齊這段四人紙票','quiet full')}
+   ${link('https://www.eki-net.com/top/tr/guide/receive/','JR 官方取票說明')}
+  `)
+  if(photo&&/^data:image\/(png|jpeg|webp);base64,/.test(photo))document.getElementById('jr-img').src=photo
+  const msg=document.getElementById('jr-msg')
+  document.getElementById('jr-file').onchange=e=>{
+   const file=e.target.files[0]
+   if(!file)return
+   if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>1500000){msg.textContent='請裁切成只含完整 QR 和周圍白邊的 PNG 或 JPG，限 1.5 MB。';return}
+   const reader=new FileReader()
+   reader.onerror=()=>msg.textContent='讀取失敗，請用相簿原圖。'
+   reader.onload=()=>{
+    if(!msg.isConnected)return
+    save(key,reader.result)
+    if(load(key,'')===reader.result)pickup(n)
+    else msg.textContent='未能儲存，請用相簿原圖。'
+   }
+   reader.readAsDataURL(file)
+  }
+ }
  function run(a){
+  if(/^(ticket|erase|issued)[13]$/.test(a)){
+   const n=Number(a.at(-1))
+   if(a.startsWith('erase'))save('jr-image-'+n,'')
+   if(a.startsWith('issued')){save('jr-issued-'+n,!load('jr-issued-'+n,false));refresh()}
+   return pickup(n)
+  }
   const d=state().day
   if(a==='meal')return meals(d)
   if(a.startsWith('pick-')){
@@ -188,9 +234,9 @@ export function companion({state,load,save,modal,link,close,chooseDay}){
    const [,n,t]=a.split('-')
    if(n&&trains[n]?.some(r=>r[0]===t)){
     settings[n]={...settings[n],train:t};delete inputs[n]
-    save('clock-'+n,settings[n]);refresh()
+    save((Number(n)===1?'ticket-clock-':'clock-')+n,settings[n]);refresh()
    }
-   open('JR 購票與班次',railGuide(settings,link))
+   open('JR 購票與班次',btn(d===3?'ticket3':'ticket1','JR 取票指南與 QR','quiet full')+railGuide(settings,link))
    if(n)document.querySelectorAll('.rail-choice.current').forEach(el=>{
     if(el.closest('section').querySelector('h3').textContent.includes('1/'+(16+Number(n))))el.scrollIntoView({block:'center'})
    })
@@ -204,9 +250,9 @@ export function companion({state,load,save,modal,link,close,chooseDay}){
   if(a.startsWith('check-'))return checklist(+a.slice(6))
   if(a==='later'){
    const alt=laterForLunch(d,settings[d])
-   if(alt){delete inputs[d];settings[d]={...settings[d],train:alt[0]};save('clock-'+d,settings[d]);refresh()}
+   if(alt){delete inputs[d];settings[d]={...settings[d],train:alt[0]};save((d===1?'ticket-clock-':'clock-')+d,settings[d]);refresh()}
   }
-  if(a==='reset'){delete inputs[d];settings[d]={...defaults[d]};save('clock-'+d,settings[d]);refresh()}
+  if(a==='reset'){delete inputs[d];settings[d]={...defaults[d]};save((d===1?'ticket-clock-':'clock-')+d,settings[d]);refresh()}
   if(d===0)return open('1/16 · 從桃園出發',outbound())
   if(d===2)return snow()
   return planner(d)

@@ -130,7 +130,7 @@ export function railGuide(settings,link){
  const section=d=>{
   const s=settings[d],out=d===1
   return '<section class="meal-place"><h3>'+(out?'1/17（日）上野 → 越後湯澤':'1/19（二）越後湯澤 → 上野')+'</h3>'+
-  '<p>'+(out?'10:30 退房，預計 '+s.start+' 到餐廳。原想吃到 12:15，搭 12:46 只剩 31 分鐘。表內先保留 40 分鐘找電梯、領票及上車。':s.start+' 搭飯店接駁。預計 '+compute(d,s).seat+' 抵達餐廳，含車程 20 分鐘、走路 15 分鐘。另留 30 分鐘進站。')+'</p>'+
+  '<p>'+(out?'10:30 退房，預計 '+s.start+' 到餐廳。已訂 13:22 Toki 77，其他班次只供比較。表內先保留 40 分鐘找電梯、領票及上車。':s.start+' 搭飯店接駁。預計 '+compute(d,s).seat+' 抵達餐廳，含車程 20 分鐘、走路 15 分鐘。另留 30 分鐘進站。')+'</p>'+
   trains[d].map(row=>{
    const r=compute(d,{start:s.start,train:row[0]}),active=row[0]===s.train
    const available=mins(r.leave)-Math.max(660,mins(r.seat))

@@ -3,11 +3,11 @@ import assert from 'node:assert/strict'
 import {compute,defaults,laterForLunch,todayJP,trains} from '../app/timing.js'
 import {busTimes} from '../app/waypoints.js'
 test('Sun: preserve the proposed 12:46 and offer a longer meal without promising a bus seat',()=>{
- const r=compute(1,defaults[1])
+ const r=compute(1,{start:'11:00',train:'12:46'})
  assert.equal(r.leave,'12:06')
  assert.equal(r.room,66)
  assert.deepEqual(r.bus,['14:30','15:00'])
- assert.equal(laterForLunch(1,defaults[1])[0],'13:46')
+ assert.equal(laterForLunch(1,{start:'11:00',train:'12:46'})[0],'13:22')
 })
 test('Tue: include the snowy walk and gate time even after a missed shuttle',()=>{
  for(const [start,room] of [['11:30',116],['11:45',101],['12:45',41]]){
@@ -42,4 +42,8 @@ test('Jump to today uses Japan time only during trip',()=>{
  assert.equal(todayJP(new Date('2027-01-15T15:00Z')),0)
  assert.equal(todayJP(new Date('2027-01-20T14:59Z')),4)
  assert.equal(todayJP(new Date('2027-01-20T15:00Z')),-1)
+})
+test('reserved Toki 77 and time for pickup',()=>{
+ const r=compute(1,defaults[1])
+ assert.deepEqual([r.row[0],r.row[1],r.leave],['13:22','14:33','12:42'])
 })

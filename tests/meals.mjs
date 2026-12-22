@@ -4,13 +4,13 @@ import {menus,mealWindow,mealDecision,mealGuide,railGuide} from '../app/meals.js
 import {defaults,compute,trains} from '../app/timing.js'
 const link=(url,title)=>'<a href="'+url+'">'+title+'</a>'
 test('Outbound lunch ends at 12:06. Allow six minutes to queue or choose a later train',()=>{
- const check=wait=>mealWindow(1,defaults[1],'11:00',wait)
+ const check=wait=>mealWindow(1,{...defaults[1],train:'12:46'},'11:00',wait)
  assert.equal(check(0).available,66)
  assert.equal(check(6).deadline,'11:06')
  assert.equal(check(6).slack,0)
  assert.equal(check(7).slack,-1)
  assert.equal(check(0).leave,'12:06')
- assert.equal(mealWindow(1,defaults[1],'10:30',0).available,66)
+ assert.equal(mealWindow(1,{...defaults[1],train:'12:46'},'10:30',0).available,66)
  assert.equal(mealWindow(1,{...defaults[1],train:'13:46'},'11:00',0).available,126)
 })
 test('Return keeps the earlier 13:13 for comparison and budgets 90 min for meals',()=>{
@@ -25,7 +25,7 @@ test('Return keeps the earlier 13:13 for comparison and budgets 90 min for meals
  assert.equal(mealWindow(3,defaults[3],'12:20',12).slack,-1)
 })
 test('Invalid queue or late arrival does not promise lunch',()=>{
- for(const w of [NaN,181,-1,1.5])assert.equal(mealWindow(1,defaults[1],'11:00',w),null)
+ for(const w of [NaN,181,-1,1.5])assert.equal(mealWindow(1,{...defaults[1],train:'12:46'},'11:00',w),null)
  assert.match(mealDecision(3,defaults[3],'14:05',0),/別再等位/)
  assert.match(mealDecision(4,defaults[4],'12:00',0),/直接前往京成/)
  assert.equal(compute(4,{start:'23:59',train:'13:20'}),null)
