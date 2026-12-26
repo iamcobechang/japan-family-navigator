@@ -61,12 +61,15 @@ const nrt={
  price:'機場官網未列完整價目，先看現場菜單。有時間壓力就先過安檢，確認登機門。',
  official:'https://www.narita-airport.jp/zh-tc/shop/shop-search/t2_kamihikoki/'
 }
-export const menus=[[dinner,ton],[ton,grill,sushi],[snow],[rice,soba],[grill,ton,sushi,nrt]]
-export const labels=['上野晚餐','上野轉乘午餐','玩雪日午餐','湯澤轉乘午餐','回機場前午餐']
+const gyu={id:'gyu',name:'牛角 上野店',dish:'燒肉吃到飽',tag:'首選 · 先確認復業',place:'上野 6-13-5 小埜ビル 2F',why:'先請櫃台確認今天是否營業、有無四人桌。未確認或客滿，直接導航到牛繁。',price:'休業後的方案與兒童價請以復業公告為準。',official:'https://map.reins.co.jp/gyukaku/detail/358079529',phone:'03-5807-9529',address:'上野6-13-5'}
+const beef={id:'beef',name:'牛繁 上野広小路店',dish:'100 分鐘吃到飽',tag:'第一備案',place:'上野 4-4-5 Dreamers ミトミビル 3F',why:'建議 18:45 入座。先問四人等多久，再確認小學生半價及飲料是否另計。',price:'名物 5 大招牌方案 ¥4,279／成人。兩大兩小約 ¥12,837，另計飲料。價格以現場為準。',official:'https://r.gnavi.co.jp/ksv6x8sr0000/',menu:'https://r.gnavi.co.jp/ksv6x8sr0000/menu3/',address:'上野4-4-5'}
+const ball={id:'ball',name:'ぽんしゅ館 爆弾おにぎり家',dish:'現做越光米飯糰',tag:'外帶首選',place:'越後湯澤站 CoCoLo 10 號',why:'可外帶或到旁邊的ぽんしゅ館ラウンジ吃。四人先看份量和餡料再決定買幾顆。',price:'依現場口味計價。預留排隊時間，13:15 左右出發去山麓站。',official:cocolo+'shop/detail.php?id=899&sc_name=yuzawa',address:'越後湯沢駅'}
+export const menus=[[gyu,beef,dinner,ton],[ton,grill,sushi],[ball,soba,rice,snow],[rice,soba],[grill,ton,sushi,nrt]]
+export const labels=['上野晚餐','上野轉乘午餐','湯澤外帶午餐','湯澤轉乘午餐','回機場前午餐']
 const tips=[
- '牛角上野店曾公告休業，1/16 是否復業待確認。先入住，孩子累了就近買晚餐。',
+ '牛角上野店曾公告休業，1/16 是否復業待確認。未確認營業就改牛繁上野廣小路店。',
  'JR 上野站先留在閘外，找アトレ上野 EAST 2F。這層是各自入座的餐廳。先看哪家能坐四人，再點餐。',
- '不必為午餐搭車下山。早餐後先向櫃台確認今天有沒有開、能否穿雪衣入內。',
+ '12:05 在越後湯澤站閘外找飯糰。想坐下吃就選小嶋屋或魚沼の畑。若大雪無法外出才改飯店午餐。',
  '從西口進站，先認新幹線閘口，留在閘外找 CoCoLo 湯沢・がんぎどおり。先看 14 號和 13 號哪家能坐。洗手間可找本陣 DINING 旁。',
  '銀座線上野下車後先確認往京成上野的路。若到 JR 上野旁的アトレ用餐，吃完要走回京成站。時間不夠就去機場。'
 ]
@@ -104,7 +107,7 @@ function card(m,link,picked,multiple){
  '<details><summary>查看菜單、位置與聯絡方式</summary>'+
  link(m.official,'店家資訊與營業時間')+(m.menu?link(m.menu,'查看參考價格來源'):'')+
  (m.phone?'<a class="quiet full" href="tel:+81'+m.phone.slice(1).replaceAll('-','')+'">撥給餐廳 '+m.phone+'</a>':'')+
- link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(m.name+' '+(m===dinner?'上野駅前店':m===nrt?'成田空港 第2':m===snow?'エンゼルグランディア越後中里':[rice,soba].includes(m)?'CoCoLo 湯沢':'アトレ上野')),'地圖搜尋 · 核對分店與樓層')+'</details></section>'
+ link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(m.name+' '+(m.address||(m===dinner?'上野駅前店':m===nrt?'成田空港 第2':m===snow?'エンゼルグランディア越後中里':[rice,soba].includes(m)?'CoCoLo 湯沢':'アトレ上野'))),'地圖搜尋 · 核對分店與樓層')+'</details></section>'
 }
 export function mealGuide(d,s,pick,link,arrival,wait){
  const r=s&&compute(d,s)
@@ -117,12 +120,12 @@ export function mealGuide(d,s,pick,link,arrival,wait){
  let backup=''
  if(d===1)backup='<p>不等位時先問とん久有沒有現成便當。已持適用車票進 JR 一般閘口後，也能看 3F ecute 上野的塚田農場雞肉便當。已進新幹線閘口就別折返。</p>'+link('https://www.ecute.jp/ueno/shop/6222','塚田農場 · JR 閘內 3F')
  if(d===3)backup='<p>10 號「爆弾おにぎり家」可外帶。現做也要等，時間短只買看得到的現貨。寄物櫃在東口手扶梯上方左側，記下櫃號、留取件時間。</p>'+link(cocolo+'shop/detail.php?id=899&sc_name=yuzawa','爆弾おにぎり家 · 商場資訊')
- return train+'<p>'+tips[d]+'</p>'+([1,3,4].includes(d)?link(d===3?yMap:atre+'floorguide/8/35/',d===3?'CoCoLo 官方樓層圖':'アトレ上野 EAST 2F 樓層圖'):'')+
+ return train+'<p>'+tips[d]+'</p>'+([1,2,3,4].includes(d)?link([2,3].includes(d)?yMap:atre+'floorguide/8/35/',[2,3].includes(d)?'CoCoLo 官方樓層圖':'アトレ上野 EAST 2F 樓層圖'):'')+
  '<details class="meal-ask"><summary>給店員看 · 四人座、行李、等多久</summary><p class="show-jp" lang="ja">大人2人、小学生2人です。4人一緒に座れますか？ スーツケースを置く場所はありますか？ 席に着くまでと、注文してから料理が出るまで、それぞれ何分くらいですか？</p>'+
  (d===3?'<p>雞蛋請全熟</p><p class="show-jp" lang="ja">卵は中までしっかり火を通してください。</p>':'')+'</details>'+
  (backup?'<details><summary>不想排隊 · 改買外帶</summary>'+backup+'</details>':'')+
  (d===1||d===3?btn('jr','比較 JR 班次與購票時間'):'')+
- '<p class="fine">餐廳建議依四人帶行李的便利性排列。'+(list.some(m=>m.rating)?'食べログ為查得的評分與評論人數，會變動。':'')+'資料查於 2026/12/20，價格以現場為準。'+(list.length>1?'首選只存本機，沒有訂位。':'')+'</p>'+
+ '<p class="fine">餐廳建議依四人帶行李的便利性排列。'+(list.some(m=>m.rating)?'食べログ為查得的評分與評論人數，會變動。':'')+'資料查於 2026/12/20～27，價格以現場為準。'+(list.length>1?'首選只存本機，沒有訂位。':'')+'</p>'+
  sorted.map(m=>card(m,link,selected===m,list.length>1)).join('')+
  (r?btn('plan','回當天時間表'):'')
 }

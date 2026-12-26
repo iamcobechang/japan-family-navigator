@@ -49,7 +49,7 @@ export function familyGuide({trip,state,modal,escape,link,load,save,stopAudio,cl
  const directions=[
   ['下機後找「到着」','找火車圖案，下到 B1','到京成櫃台買票或換票','拿車票對發車看板','到京成上野再下車','照地址走到今晚飯店','吃完回飯店'],
   ['從飯店走到 JR 上野站','領四人的新幹線票','找新幹線轉乘閘口','核對車次，再去月台','到越後湯澤下車','出閘後往左找西口','走到飯店的接駁案內所','搭接駁車到飯店入住'],
-  ['先問今天能不能玩雪','去租雪衣和長靴','找兒童玩雪區入口','還裝備，再去吃飯','約好泡湯後的集合點'],
+  ['先問今天能不能玩雪','去租雪衣和長靴','找兒童玩雪區入口','還裝備、搭接駁車去車站','外帶越光米飯糰','搭湯澤高原纜車','下山搭車回飯店吃晚餐','約好泡湯後的集合點'],
   ['在飯店等回車站的巴士','進站先找新幹線閘口','搭車回上野','上野搭銀座線去淺草','出站找雷門','搭銀座線回上野','逛完取回寄放的行李','搭到田原町下車','照地址去飯店入住'],
   ['退房，前往京成上野','找京成上野的 Skyliner','提前一站，在第二航廈下車','上三樓找 CI105','有退稅品，先找海關','去華航櫃台交行李','核對登機門，再去登機']
  ]
@@ -72,6 +72,7 @@ export function familyGuide({trip,state,modal,escape,link,load,save,stopAudio,cl
    btn(i===steps.length-1?'done':'go-'+(i+1),i===steps.length-1?(day===4?'已搭機，回桃園後做什麼？':'今天走完了'):'好了，下一步','cta full')+
    '<div class="walk-buttons">'+btn('ask','出示日文問路')+'<button class="quiet" data-trip="rest">孩子累了</button></div>'+
    '<details><summary>我找不到或走錯了</summary><p>'+escape(wrong)+'</p></details>'+
+   (day===2&&scene===18?(i===5?link('https://www.google.com/maps/dir/?api=1&destination=湯沢高原ロープウェイ山麓駅&travelmode=walking','導航到湯澤高原山麓站'):'')+'<button class="quiet full" data-trip="plan">全天時刻與回程接駁</button>':'')+
    (busHere?bus(day):'')+(scene===28?'<button class="quiet full" data-action="refund">打開完整退稅步驟</button>':'')+
    hotelCard(key)+
    '<details><summary>看更多說明與照片</summary><div class="walk-buttons">'+btn('zh','聽中文')+(i?btn('go-'+(i-1),'上一步'):'')+'</div>'+

@@ -7,7 +7,7 @@ const photos=JSON.parse(readFileSync(new URL('../data/photos-v6.json',import.met
 test('Every checkpoint has an on-date scene, a visible cue, action, confirmation, recovery, and Japanese help',()=>{
  days.forEach((d,i)=>{
   const steps=itinerary(i,booked)
-  assert.deepEqual(steps.length,[7,8,5,9,7][i])
+  assert.deepEqual(steps.length,[7,8,8,9,7][i])
   for(const [id,...row] of steps){
    assert.ok(d.stages.includes(id))
    assert.ok(row.slice(0,5).every(Boolean))

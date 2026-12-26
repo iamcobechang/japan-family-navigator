@@ -6,7 +6,7 @@ const tasks=[
  ['出發前',['四本護照效期、姓名與機票一致','核對三間飯店的日期、人數、地址及入住期限','存好機票、訂房、保險及求助電話，兩位大人各留一份','確認入境申報方式。用 Visit Japan Web 時，逐人確認能顯示入境 QR 碼','確認兩段新幹線指定席、領票方式及兩段京成購票安排','兩支手機試過離線重開，備妥網路、充電線、日圓與付款卡','孩子各帶一張聯絡卡，練習停在安全處找站員','安排清晨去桃園及晚間返家交通，確認行李放得下']],
  ['1/16 飛東京',['出門前點齊四人、護照、行李與常用藥','華航報到後核對行李條、四張登機證、登機時間及登機門','出成田海關前清點行李，連上網路','入住後先整理明早車票，再決定晚餐']],
  ['1/17 進雪國',['確認 JR 票面、取票方式及四人座位','上車前把外套、手套、防滑鞋放在隨手可拿的地方','入住確認兩晚早晚餐、場次及退房接駁']],
- ['1/18 玩雪',['確認開園、天候、午餐地點和室內集合點','帶防水手套、帽子、替換襪和乾衣、裝濕衣的袋子','回原店還雪具，核對收據、房卡和餐券']],
+ ['1/18 玩雪',['確認玩雪區、纜車運行和 11:30 接駁，準備外出防滑鞋','帶防水手套、帽子、替換襪和乾衣、裝濕衣的袋子','回原店還雪具，核對收據、房卡和餐券']],
  ['1/19 回東京',['床邊、插座、浴室、冰箱及寄物處都檢查過','退房結清，候車前核對回程新幹線','若有寄物，已拍下位置並在離開前取回','回房按每位購物者分開退稅品與收據']],
  ['1/20 回台灣',['護照、登機資料、退稅品、行李都在身邊','確認空港第2ビル下車，核對華航航廈','有退稅品者已完成海關確認，再交運行李','已確認退款方式、安檢、登機門和登機時間','抵達桃園後全員及每件行李都到齊']]
 ]
@@ -21,7 +21,7 @@ const guide=(title,text)=>'<details><summary>'+title+'</summary><p>'+text+'</p><
 const food=d=>btn('meal',icon('meal',18)+labels[d]+' · 評價與價格')
 const select=(id,label,options,value)=>'<label class="field">'+label+'<select id="'+id+'">'+options.map(([v,l])=>'<option value="'+v+'" '+(value===v?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'
 const time=(id,label,value)=>'<label class="field">'+label+'<input type="time" id="'+id+'" value="'+value+'"></label>'
-const intro=['出門、桃園報到與入境','上野午餐與新幹線','雪具費用與休息時間','接駁、午餐與回東京','退房、午餐與回機場']
+const intro=['出門、桃園報到與入境','上野午餐與新幹線','玩雪、外帶午餐與纜車','接駁、午餐與回東京','退房、午餐與回機場']
 export function companion({state,load,save,modal,link,close,chooseDay}){
  const prefs=menus.map((list,d)=>load('meal-'+d,''))
  const inputs={}
@@ -34,7 +34,7 @@ export function companion({state,load,save,modal,link,close,chooseDay}){
  const count=n=>tasks[n][1].filter((_,i)=>checked.has(n+'-'+i)).length
  const progress=n=>count(n)+' / '+tasks[n][1].length
  function headline(d){
-  if(!defaults[d])return d===0?'06:30 到桃園 · 09:30 起飛':'先問有沒有開園，再租裝備'
+  if(!defaults[d])return d===0?'06:30 到桃園 · 09:30 起飛':'11:30 接駁 → 14:00 纜車 → 16:30 回程'
   const s=settings[d],r=compute(d,s)
   return s.train+' '+['','上野發車','','湯澤發車','京成上野發車'][d]+' · '+(r.room<0?'時間不足':r.leave+' 前離席')
  }
@@ -45,6 +45,7 @@ export function companion({state,load,save,modal,link,close,chooseDay}){
    '<button data-trip="plan" class="daily-plan">'+icon(['plane','train','mountain','bus','plane'][d],23)+'<span><small>'+intro[d]+' · 規劃</small><strong>'+headline(d)+'</strong></span><b>查看</b></button>'+
    '<div class="trip-pair meal-links">'+btn('meal',icon('meal',17)+labels[d])+btn('jr',icon('train',17)+'JR 購票與班次')+'</div>'+
    ([0,1,3].includes(d)?btn(d===3?'ticket3':'ticket1',icon('train',17)+(d===3?' 1/19 回程 · ':' 1/17 去程 · ')+(load('jr-issued-'+(d===3?3:1),false)?'已取票 ✓':d===3?'核對預約與取票':'JR 取票指南與 QR'),'quiet full'):'')+
+   (d===0?link('https://www.google.com/maps/dir/?api=1&destination=牛繁上野広小路店+上野4-4-5&travelmode=walking','牛角未開或客滿 → 導航去牛繁 3F'):d===2?link('https://www.yuzawakogen.com/info-today/','湯澤高原 · 查今日纜車運行'):'')+
    (choice?'<p class="picked-place">當天首選 · '+choice.name+'</p>':'')+
    '<div class="trip-pair">'+btn('check',icon('check',17)+(d===0?'行前清單 ':'今日清單 ')+progress(d===0?0:d+1))+btn('rest','孩子累了怎麼辦')+'</div></div>'
  }
@@ -91,12 +92,15 @@ export function companion({state,load,save,modal,link,close,chooseDay}){
    '<h3>出關後再選 Skyliner</h3><p>以下是週六班次舉例，從「空港第2ビル」上車。留時間找電梯、換票和上廁所，不用趕第一班。</p>'+
    line(['15:02','40 號，15:43 到京成上野'],['15:42','44 號，16:23 到京成上野'],['16:22','148 號，17:09 到京成上野'])+
    '<p>入境延誤就到京成窗口問下一班。有預約先出示票券，請站員確認能否調整。</p>'+link(refs[2][1],'京成完整時刻表')+
-   '<h3>放好行李再吃飯</h3><p>牛角上野店近期有休業公告，1/16 營業未確認。先確認再走過去。</p>'+food(0)+link(vjw,'官方入境申報說明')
+   '<h3>放好行李再吃飯</h3><p>牛角上野店近期有休業公告，1/16 營業未確認。17:45 先到 JR 上野領票。若尚未復業、客滿或無法確認，18:45 改吃牛繁上野廣小路店。20:25 吃完回飯店。尚未訂位。</p>'+link('https://www.google.com/maps/dir/?api=1&destination=牛繁上野広小路店+上野4-4-5&travelmode=walking','步行到牛繁 · 上野 4-4-5 三樓')+''+food(0)+link(vjw,'官方入境申報說明')
  }
  function snow(){
-  open('1/18 · 只玩雪，不滑雪','<p class="caution">飯店曾公告因積雪不足延後開園。先向櫃台確認今天開放的項目，再付租金。</p>'+
-   line(['早餐後','先問午餐地點、室內集合處，確認住客優惠。'],['09:30','預計開園。先玩一小段，約好回室內喝水和換乾手套。'],['中午','吃飯、休息。下午看孩子體力再決定。'],['15:45','建議結束玩雪，整隊、更衣、清點雪盆。'],['16:30','租借店公告最晚歸還時間。'])+
-   '<h3>四人一天要多少日圓？</h3><p>住客出示 Smart Check-in 個人頁。雪衣含長靴每套 ¥3,500，Big 雪盆每個 ¥800，四人入場 ¥3,600。</p>'+
+  open('1/18 · 玩雪與湯澤高原纜車','<p class="caution">飯店曾公告因積雪不足延後開園。先向櫃台確認今天開放的項目，再付租金。</p>'+
+   line(['07:30','早餐後確認纜車運行及晚餐場次。帶防滑鞋、保暖衣和手套。'],['09:30','飯店玩雪區開放才入場，玩雪盆到 10:40。'],['10:40','換乾衣、還租借品，穿自己的雪地鞋。11:15 到飯店候車。'],['11:30','飯店發往越後湯澤西口，滿座改 11:45。再錯過就搭 12:45，縮短午餐。'],['12:05','CoCoLo 10 號外帶越光米飯糰，可在旁邊休息區吃。'],['13:15','出西口向右沿溫泉街走。官方步行約 8 分鐘，雪地帶孩子抓 20 分鐘。'],['14:00','目標搭觀光纜車上山，單程約 7 分鐘。只買往返票，山頂賞雪拍照，不進滑雪道。'],['15:20','預計搭下行纜車，回到山麓後往越後湯澤站走。'],['16:10','到西口飯店案內所排隊。搭 16:30 回飯店，客滿再等 17:00。'],['晚上','依預約場次吃飯店晚餐，泡湯休息。'])+
+   '<h3>觀光纜車來回 · 四人 ¥10,400</h3><p>現場成人 ¥3,500、小學生 ¥1,700。預計每小時 00、20、40 分發車，以看板為準。風雪停駛就留在 CoCoLo，改搭 14:30 或 15:00 回飯店。</p>'+
+   jp('スキーはしません。ロープウェイの往復券を大人２枚、小学生２枚お願いします。')+
+   link('https://www.yuzawakogen.com/info-today/','出發前查纜車運行')+link('https://www.google.com/maps/dir/?api=1&destination=湯沢高原ロープウェイ山麓駅&travelmode=walking','步行導航到山麓站')+link('https://www.yuzawakogen.com/winter/tickets/','冬季票價與班次')+link(refs[4][1],'飯店接駁時刻與西口照片')+
+   '<h3>上午玩雪費用 · 不含纜車和午餐</h3><p>住客出示 Smart Check-in 個人頁。雪衣含長靴每套 ¥3,500，Big 雪盆每個 ¥800，四人入場 ¥3,600。</p>'+
    '<div class="check-columns">'+select('sets','租幾套',[0,1,2,3,4].map(i=>[i,i+' 套']),4)+select('sleds','租幾個雪盆',[0,1,2,3,4].map(i=>[i,i+' 個']),2)+'</div><output id="snow-price" class="summary" aria-live="polite"></output><p>只租長靴每雙 ¥1,000，單租雪衣 ¥3,000。試算只含入場、整套和雪盆。手套、帽子自備。</p>'+
    food(2)+walk(0,'從飯店櫃台開始')+link(refs[5][1],'住客租金與歸還時間')+link('https://angel-g.co.jp/event/winter/','開園公告與門票'))
   const price=()=>document.getElementById('snow-price').textContent='預估合計 ¥'+(3600+3500*document.querySelector('#sets').value+800*document.querySelector('#sleds').value).toLocaleString('en-US')
